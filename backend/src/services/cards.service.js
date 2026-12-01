@@ -10,6 +10,7 @@ modification date   :   24.11.2026
 
 import * as deezerService from './deezer.service.js';
 import * as cardsRepository from '../repositories/cards.repository.js';
+import { getRarity } from './rarity.service.js';
 
 
 /**
@@ -70,6 +71,14 @@ export function formatCard(item, type, context = {}) {
         type,
         title: item.title ?? item.name,
         artist: artistName,
+        // Album du titre (cartes titre uniquement)
+        album: type === 'track'
+            ? item.album?.title ?? context.album ?? null
+            : null,
+        // album, ep ou single (cartes album uniquement)
+        recordType: type === 'album'
+            ? item.record_type ?? null
+            : null,
         image,
         releaseDate:
             item.release_date ??
@@ -77,7 +86,8 @@ export function formatCard(item, type, context = {}) {
             context.releaseDate ??
             null,
         deezerUrl: item.link ?? null,
-        popularity
+        popularity,
+        rarity: getRarity(type, popularity)
     };
 }
 
@@ -116,7 +126,8 @@ export async function getCardById(type, id) {
     // Durée de validité du cache : 24 heures en millisecondes
     const cacheDuration = 24 * 60 * 60 * 1000;
 
-    if (cachedCard) {
+    // une carte sans popularité vient d'une recherche, faut aller chercher le détail
+    if (cachedCard && cachedCard.popularity != null) {
 
         // Calcul du temps écoulé depuis la dernière actualisation
         const lastUpdate = new Date(cachedCard.updatedAt).getTime();
@@ -191,6 +202,7 @@ export async function getAlbumTracks(id, limit) {
     const cards = (result.data ?? []).map(item =>
         formatCard(item, 'track', {
             artist: album.artist?.name ?? null,
+            album: album.title ?? null,
             image: album.cover_xl ?? album.cover_big ?? null,
             releaseDate: album.release_date ?? null
         })
