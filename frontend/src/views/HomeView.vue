@@ -2,16 +2,197 @@
 import { useAuth } from '../composables/useAuth.js';
 
 const { user } = useAuth();
+
+// TODO : à brancher sur l'API des paquets (user story "ouverture de paquet").
+const packs = { available: 10, max: 10 };
+
+function openPack() {
+  // TODO : appeler l'API d'ouverture de paquet quand elle existera
+}
 </script>
 
-<!-- Page d'accueil provisoire : à remplacer par la vraie page -->
 <template>
   <section class="home">
-    <h1 v-if="user">Salut {{ user.username }} !</h1>
-    <h1 v-else>Bienvenue sur Tune Collector</h1>
+    <h1>Ouvrir un paquet</h1>
+    <p class="subtitle">Découvrez 5 nouvelles cartes de rap US</p>
+
+    <ul class="types">
+      <li class="chip titres">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="6.5" cy="18" r="2.5" fill="currentColor" />
+          <circle cx="16.5" cy="16" r="2.5" fill="currentColor" />
+        </svg>
+        Titres
+      </li>
+
+      <li class="chip albums">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" />
+        </svg>
+        Albums
+      </li>
+
+      <li class="chip artistes">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        Artistes
+      </li>
+    </ul>
+
+    <a href="#" class="how">Comment ça marche ?</a>
+
+    <!-- Utilisateur connecté -->
+    <button
+      v-if="user"
+      class="pack-button"
+      :disabled="packs.available === 0"
+      @click="openPack"
+      aria-label="Ouvrir un paquet"
+    >
+      <img src="/paquet.png" alt="Paquet de cartes" />
+    </button>
+
+    <!-- Utilisateur non connecté -->
+    <RouterLink v-else to="/login" class="pack-button">
+      <img src="/paquet.png" alt="Se connecter pour ouvrir un paquet" />
+    </RouterLink>
+
+    <div class="stock">
+      <span class="count">
+        <strong>{{ packs.available }}</strong> / {{ packs.max }}
+      </span>
+      <span class="stock-label">paquets disponibles</span>
+    </div>
   </section>
 </template>
 
 <style scoped>
-.home { text-align: center; }
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 3.2rem;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 18px 0 14px;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.types {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 500;
+}
+
+.chip.titres {
+  background: #28375a;
+  color: #a9c4ff;
+}
+
+.chip.albums {
+  background: #2b2b4e;
+  color: #c6b6f6;
+}
+
+.chip.artistes {
+  background: #1f3a3d;
+  color: #90e4b8;
+}
+
+.how {
+  margin: 18px 0 30px;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.how:hover {
+  text-decoration: underline;
+}
+
+.pack-button {
+  display: block;
+  margin-top: 25px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pack-button img {
+  display: block;
+  width: 258px;
+  height: auto;
+  transform: scale(1.4);
+  transform-origin: center;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* Zoom uniquement quand la souris est sur l'image */
+.pack-button img:hover {
+  transform: scale(1.5);
+  filter: brightness(1.03) saturate(1.05);
+}
+
+.pack-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pack-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.stock {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 18px 36px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.count {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.count strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.stock-label {
+  color: var(--muted);
+  font-size: .85rem;
+}
 </style>

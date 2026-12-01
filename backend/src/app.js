@@ -9,6 +9,8 @@ modification date   :   24.11.2026
 
 import express from 'express';
 import cors from 'cors';
+import creditsRoutes from './routes/credits.routes.js';   // avec les autres imports
+
 
 import authRoutes from './routes/auth.routes.js';
 import cardsRoutes from './routes/cards.routes.js';
@@ -24,6 +26,7 @@ export function createApp() {
     // Routes
     app.use('/api/auth', authRoutes);
     app.use('/api/cards', cardsRoutes);
+    app.use('/api/credits', creditsRoutes);                    // sous app.use('/api/cards', ...)
 
     // Route de vérification
     app.get('/', (req, res) => {

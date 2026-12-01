@@ -2,12 +2,15 @@
 import { useRouter } from 'vue-router';
 import AppLogo from './AppLogo.vue';
 import { useAuth } from '../composables/useAuth.js';
+import CreditsDisplay from './CreditsDisplay.vue';
+import { clearCredits } from '../composables/useCredits.js';
 
 const router = useRouter();
 const { user, logout } = useAuth();
 
 async function onLogout() {
   await logout();
+  clearCredits();
   router.push('/login');
 }
 </script>
@@ -24,7 +27,8 @@ async function onLogout() {
     </nav>
     <div class="actions">
       <template v-if="user">
-        <span class="username">{{ user.username }}</span>
+        <CreditsDisplay />
+        <RouterLink to="/profile" class="username">{{ user.username }}</RouterLink>
         <button class="btn" @click="onLogout">Déconnexion</button>
       </template>
       <template v-else>
