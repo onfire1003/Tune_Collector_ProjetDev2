@@ -20,7 +20,7 @@ async function onLogout() {
     <RouterLink to="/"><AppLogo /></RouterLink>
     <nav>
       <RouterLink to="/" exact-active-class="active">Accueil</RouterLink>
-      <a href="#">Ma collection</a>
+      <RouterLink to="/collection" exact-active-class="active">Ma collection</RouterLink>
       <a href="#">Marché</a>
       <a href="#">Échanges</a>
       <a href="#">Joueurs</a>
