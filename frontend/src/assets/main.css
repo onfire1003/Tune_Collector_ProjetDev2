@@ -7,6 +7,21 @@
     --text: #f1f5fb;
     --muted: #8e9bb2;
     --accent: #a9c4ff;
+
+    /* Cartes : fond (color/bg/raised -> color/bg/surface) */
+    --card-bg: linear-gradient(180deg, #243049 0%, #1c2535 100%);
+
+    /* Cartes : couleur des types (color/type/*) */
+    --type-track: #a9c8ff;   /* Titre */
+    --type-album: #c9b8ff;   /* Album */
+    --type-artist: #9ee6c8;  /* Artiste */
+
+    /* Cartes : couleur des raretés (color/rarete/*) */
+    --rarity-commun: #9aa8bf;
+    --rarity-rare: #6fa8ff;
+    --rarity-or: #ffd27a;
+    --rarity-platine: #dde4ee;
+    --rarity-diamant: #9ff3ff;
 }
 
 * { box-sizing: border-box; }
