@@ -3,7 +3,7 @@
 file name           :   app.js
 author              :   Joel Cunha Faria
 creation date       :   17.11.2026
-modification date   :   24.11.2026
+modification date   :   01.12.2026
 -----------------------------------------------------------------------------------------------------------------------
 */
 
@@ -14,6 +14,7 @@ import creditsRoutes from './routes/credits.routes.js';   // avec les autres imp
 
 import authRoutes from './routes/auth.routes.js';
 import cardsRoutes from './routes/cards.routes.js';
+import collectionRoutes from './routes/collection.routes.js';
 
 export function createApp() {
     const app = express();
@@ -26,7 +27,8 @@ export function createApp() {
     // Routes
     app.use('/api/auth', authRoutes);
     app.use('/api/cards', cardsRoutes);
-    app.use('/api/credits', creditsRoutes);                    // sous app.use('/api/cards', ...)
+    app.use('/api/collections', collectionRoutes);
+    app.use('/api/credits', creditsRoutes);
 
     // Route de vérification
     app.get('/', (req, res) => {
