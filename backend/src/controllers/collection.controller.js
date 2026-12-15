@@ -33,3 +33,13 @@ export async function addCardToMyCollection(req, res, next) {
         next(error);
     }
 }
+
+/** Retourne le détail d'une carte du joueur connecté. */
+export async function getMyCardDetails(req, res, next) {
+    try {
+        const details = await collectionService.getPlayerCardDetails(req.user.id, req.params.id);
+        res.status(200).json(details);
+    } catch (error) {
+        next(error);
+    }
+}

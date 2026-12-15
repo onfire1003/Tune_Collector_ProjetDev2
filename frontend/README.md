@@ -118,8 +118,9 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/auth/register -Con
 }
 ```
 
-Un nouveau compte démarre avec 0 crédit et 10 paquets. `lastPackAt` servira à calculer
-la distribution d'un paquet toutes les 10 minutes.
+Un nouveau compte démarre avec 0 crédit et 10 paquets. Le joueur regagne un paquet gratuit
+toutes les 10 minutes, jusqu'à 10. `lastPackAt` est le début du minuteur en cours : il démarre
+quand le joueur ouvre un paquet alors que son stock est plein.
 
 ### Tester à la main
 1. Crée un compte depuis le formulaire : un message vert s'affiche et le compte

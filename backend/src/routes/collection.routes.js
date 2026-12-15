@@ -10,6 +10,7 @@ import { Router } from 'express';
 import { requireAuth } from '../middlewares/auth.middleware.js';
 import {
     addCardToMyCollection,
+    getMyCardDetails,
     getMyCollection
 } from '../controllers/collection.controller.js';
 
@@ -18,5 +19,6 @@ const router = Router();
 // Toutes les routes utilisent le joueur présent dans la session, jamais un id envoyé par le client.
 router.get('/me', requireAuth, getMyCollection);
 router.post('/me/cards', requireAuth, addCardToMyCollection);
+router.get('/me/cards/:id', requireAuth, getMyCardDetails);
 
 export default router;
