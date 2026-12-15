@@ -1,6 +1,12 @@
 <script setup>
 import AppLogo from './AppLogo.vue';
 
+// Lien sans route : href="#" en attendant que la page existe
+const ROUTES = {
+  Joueurs: '/joueurs',
+  'Mes amis': '/joueurs?onglet=amis',
+};
+
 const columns = [
   { title: 'Jeu', links: ['Comment ça marche ?', 'Marché', 'Échanges', 'Joueurs'] },
   { title: 'Compte', links: ['Mon profil', 'Paramètres', 'Mes amis'] },
@@ -18,7 +24,10 @@ const columns = [
       <nav class="columns" aria-label="Pied de page">
         <div v-for="col in columns" :key="col.title" class="column">
           <h4>{{ col.title }}</h4>
-          <a v-for="link in col.links" :key="link" href="#">{{ link }}</a>
+          <template v-for="link in col.links" :key="link">
+            <RouterLink v-if="ROUTES[link]" :to="ROUTES[link]">{{ link }}</RouterLink>
+            <a v-else href="#">{{ link }}</a>
+          </template>
         </div>
       </nav>
     </div>

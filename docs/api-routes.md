@@ -148,3 +148,42 @@ Réponse `201` :
 ```
 
 Erreurs : `400` montant invalide ou trop bas, `403` sa propre enchère, `404` enchère introuvable, `409` enchère terminée, déjà meilleure offre ou crédits insuffisants.
+
+# Joueurs et amis
+
+Routes réservées aux joueurs connectés. Le joueur qui agit est toujours celui de la session ;
+`:id` est l'autre joueur. Les demandes sont enregistrées dans `backend/data/friends.json`.
+
+## Voir les joueurs
+
+`GET /api/players` : tous les autres joueurs. Jamais de mot de passe ni de crédits.
+
+```json
+{
+  "players": [
+    {
+      "id": "uuid-du-joueur",
+      "username": "MC_Collector",
+      "cardCount": 342,
+      "level": 18,
+      "favoriteArtist": "Drake",
+      "relation": "none"
+    }
+  ]
+}
+```
+
+- `level` : 1 + un niveau toutes les 20 cartes.
+- `favoriteArtist` : l'artiste le plus présent dans sa collection (`null` sans carte).
+- `relation` : `none`, `sent` (demande envoyée), `received` (demande reçue) ou `friend`.
+
+## Gérer les amis
+
+| Route | Effet | Réponse |
+|---|---|---|
+| `POST /api/players/:id/friend` | Envoie une demande. Si ce joueur en avait déjà envoyé une, elle est acceptée. | `201 { "relation": "sent" }` ou `"friend"` |
+| `POST /api/players/:id/friend/accept` | Accepte une demande reçue. | `200 { "relation": "friend" }` |
+| `DELETE /api/players/:id/friend` | Retire un ami, annule une demande envoyée ou refuse une demande reçue. | `200 { "relation": "none" }` |
+
+Erreurs : `400 SELF_FRIEND`, `404 USER_NOT_FOUND`, `404 REQUEST_NOT_FOUND`, `404 FRIEND_NOT_FOUND`,
+`409 ALREADY_FRIENDS`, `409 REQUEST_ALREADY_SENT`.

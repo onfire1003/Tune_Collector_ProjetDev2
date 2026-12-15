@@ -17,6 +17,7 @@ import cardsRoutes from './routes/cards.routes.js';
 import collectionRoutes from './routes/collection.routes.js';
 import auctionsRoutes from './routes/auctions.routes.js';
 import packsRoutes from './routes/packs.routes.js';
+import playersRoutes from './routes/players.routes.js';
 
 export function createApp() {
     const app = express();
@@ -33,6 +34,7 @@ export function createApp() {
     app.use('/api/credits', creditsRoutes);
     app.use('/api/auctions', auctionsRoutes);
     app.use('/api/packs', packsRoutes);
+    app.use('/api/players', playersRoutes);
 
     // Route de vérification
     app.get('/', (req, res) => {
