@@ -1,1 +1,134 @@
+<script setup>
+import { computed } from 'vue';
 
+// exchange : { id, state, player: { username }, give: [instance], receive: [instance] }
+// state : 'pending_me' | 'pending_them' | 'accepted' | 'declined'
+const props = defineProps({
+  exchange: { type: Object, required: true },
+});
+
+const STATE_LABELS = {
+  pending_me: 'En attente de ta réponse',
+  pending_them: 'En attente de sa réponse',
+  accepted: 'Accepté',
+  declined: 'Refusé',
+};
+
+const stateLabel = computed(() => STATE_LABELS[props.exchange.state] ?? '');
+const initial = computed(() => props.exchange.player?.username?.charAt(0).toUpperCase() ?? '?');
+const nf = new Intl.NumberFormat('fr-FR');
+
+// Lignes affichées dans une colonne : titres des cartes, puis les pièces s'il y en a
+function lines(items, coins) {
+  const rows = items.map((item) => item.card?.title).filter(Boolean);
+  if (coins > 0) rows.push(`◎ ${nf.format(coins)} pièces`);
+  return rows;
+}
+const giveTitles = computed(() => lines(props.exchange.give, props.exchange.giveCoins ?? 0));
+const receiveTitles = computed(() => lines(props.exchange.receive, props.exchange.receiveCoins ?? 0));
+</script>
+
+<template>
+  <article class="offer">
+    <div class="player">
+      <span class="avatar" aria-hidden="true">{{ initial }}</span>
+      <span class="username">{{ exchange.player.username }}</span>
+    </div>
+
+    <div class="swap">
+      <div class="slot" :class="{ 'slot--empty': !giveTitles.length }">
+        <span class="slot__label">Tu donnes</span>
+        <ul v-if="giveTitles.length">
+          <li v-for="(title, i) in giveTitles" :key="i">{{ title }}</li>
+        </ul>
+        <span v-else class="slot__none">Rien</span>
+      </div>
+
+      <span class="arrows" aria-hidden="true">⇄</span>
+
+      <div class="slot" :class="{ 'slot--empty': !receiveTitles.length }">
+        <span class="slot__label">Tu reçois</span>
+        <ul v-if="receiveTitles.length">
+          <li v-for="(title, i) in receiveTitles" :key="i">{{ title }}</li>
+        </ul>
+        <span v-else class="slot__none">Rien</span>
+      </div>
+    </div>
+
+    <p class="state" :class="`state--${exchange.state}`">{{ stateLabel }}</p>
+
+    <button type="button" class="view">Voir</button>
+  </article>
+</template>
+
+<style scoped>
+.offer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: var(--panel-input);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #12203b;
+  font-size: .7rem;
+  font-weight: 700;
+}
+.username { font-size: .8rem; font-weight: 600; }
+
+.swap { display: flex; align-items: center; gap: 14px; }
+
+.slot {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  width: 170px;
+  min-height: 68px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-input);
+  font-size: .75rem;
+}
+.slot--empty { border-style: dashed; background: transparent; }
+.slot__label { color: var(--muted); font-size: .7rem; }
+.slot__none { color: var(--muted); font-weight: 600; }
+.slot ul { margin: 0; padding: 0; list-style: none; font-weight: 600; }
+.slot li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.arrows { color: var(--muted); font-size: 1.1rem; }
+
+.state { margin: 0 0 0 auto; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.state--pending_me { color: var(--accent); font-weight: 600; }
+.state--accepted { color: #9ee6c8; }
+
+.view {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-header);
+  color: var(--text);
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+</style>

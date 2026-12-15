@@ -6,6 +6,8 @@ import LoginView from '../views/LoginView.vue';
 import RegisterView from '../views/RegisterView.vue';
 import ProfileView from '../views/ProfileView.vue';
 import CollectionView from '../views/CollectionView.vue';
+import ExchangesView from '../views/ExchangesView.vue';
+
 
 const router = createRouter({
   history: createWebHistory(),
@@ -15,6 +17,7 @@ const router = createRouter({
     { path: '/register', name: 'register', component: RegisterView, meta: { guestOnly: true } },
     { path: '/profile', name: 'profile', component: ProfileView, meta: { requiresAuth: true } },
     { path: '/collection', name: 'collection', component: CollectionView, meta: { requiresAuth: true } },
+    { path: '/echanges', name: 'exchanges', component: ExchangesView, meta: { requiresAuth: true } },
   ],
 });
 
