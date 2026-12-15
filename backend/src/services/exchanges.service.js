@@ -169,7 +169,10 @@ function toPlayerView(exchange, playerId) {
     return {
         id: exchange.id,
         state,
+        direction: isProposer ? 'sent' : 'received',
         createdAt: exchange.createdAt,
+        respondedAt: exchange.respondedAt ?? null,
+        cancelReason: exchange.cancelReason ?? null,
         otherPlayerId: otherId,
         message: exchange.message ?? '',
         give: (isProposer ? exchange.offer : exchange.request) ?? [],
@@ -198,6 +201,7 @@ export async function getPlayerExchanges(playerId) {
 
     return {
         playerId,
+        playerUsername: usernameById.get(playerId) ?? '',
         total: exchanges.length,
         pendingCount: exchanges.filter(exchange => exchange.state === 'pending_me' || exchange.state === 'pending_them').length,
         exchanges,

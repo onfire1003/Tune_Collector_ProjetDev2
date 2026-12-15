@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import ExchangeOffer from '../components/ExchangeOffer.vue';
 import ProposeExchangeModal from '../components/ProposeExchangeModal.vue';
+import ExchangeDetailModal from '../components/ExchangeDetailModal.vue';
 import { acceptExchange, declineExchange, fetchMyExchanges } from '../services/exchanges.service.js';
 import { refreshCredits } from '../composables/useCredits.js';
 
@@ -10,6 +11,7 @@ const router = useRouter();
 
 const exchanges = ref([]);
 const pendingCount = ref(0);
+const myUsername = ref('');
 const loading = ref(true);
 const error = ref('');
 
@@ -21,18 +23,37 @@ const FILTERS = [
 ];
 const activeTypes = ref([]);
 
+// Filtres de suivi : statut (en attente / historique) et sens (envoyés / reçus)
+const SCOPES = [
+  { value: 'all', label: 'Tous' },
+  { value: 'pending', label: 'En attente' },
+  { value: 'history', label: 'Historique' },
+];
+const DIRECTIONS = [
+  { value: 'all', label: 'Envoyés et reçus' },
+  { value: 'sent', label: 'Envoyés' },
+  { value: 'received', label: 'Reçus' },
+];
+const scope = ref('all');
+const direction = ref('all');
+
+const isPending = (exchange) => exchange.state === 'pending_me' || exchange.state === 'pending_them';
+
 function toggleFilter(type) {
   activeTypes.value = activeTypes.value.includes(type)
       ? activeTypes.value.filter((t) => t !== type)
       : [...activeTypes.value, type];
 }
 
-const visibleExchanges = computed(() => {
-  if (!activeTypes.value.length) return exchanges.value;
-  return exchanges.value.filter((exchange) =>
-      [...exchange.give, ...exchange.receive].some((item) => activeTypes.value.includes(item.card?.type)),
-  );
-});
+const visibleExchanges = computed(() =>
+    exchanges.value.filter((exchange) => {
+      if (scope.value === 'pending' && !isPending(exchange)) return false;
+      if (scope.value === 'history' && isPending(exchange)) return false;
+      if (direction.value !== 'all' && exchange.direction !== direction.value) return false;
+      if (!activeTypes.value.length) return true;
+      return [...exchange.give, ...exchange.receive].some((item) => activeTypes.value.includes(item.card?.type));
+    }),
+);
 
 const pendingLabel = computed(() => {
   const n = pendingCount.value;
@@ -56,6 +77,7 @@ async function loadExchanges() {
     error.value = '';
     exchanges.value = res.data.exchanges;
     pendingCount.value = res.data.pendingCount;
+    myUsername.value = res.data.playerUsername ?? '';
   } catch {
     error.value = 'Serveur injoignable, réessaie dans un instant.';
   } finally {
@@ -74,6 +96,10 @@ async function onCreated() {
   showPropose.value = false;
   await loadExchanges(); // la nouvelle proposition apparaît dans la liste
 }
+
+// Fenêtre de détail ("Voir") : on garde l'id, l'échange est relu dans la liste pour rester à jour
+const viewedId = ref('');
+const viewedExchange = computed(() => exchanges.value.find((exchange) => exchange.id === viewedId.value) ?? null);
 
 // Réponse à une proposition reçue
 const busyId = ref('');
@@ -131,6 +157,31 @@ onMounted(loadExchanges);
       </div>
     </div>
 
+    <div class="follow">
+      <div class="follow__group" aria-label="Filtrer par statut">
+        <button
+            v-for="option in SCOPES"
+            :key="option.value"
+            type="button"
+            class="filter"
+            :class="{ active: scope === option.value }"
+            :aria-pressed="scope === option.value"
+            @click="scope = option.value"
+        >{{ option.label }}</button>
+      </div>
+      <div class="follow__group" aria-label="Filtrer par sens">
+        <button
+            v-for="option in DIRECTIONS"
+            :key="option.value"
+            type="button"
+            class="filter"
+            :class="{ active: direction === option.value }"
+            :aria-pressed="direction === option.value"
+            @click="direction = option.value"
+        >{{ option.label }}</button>
+      </div>
+    </div>
+
     <p v-if="actionError" class="state-message state-message--error" role="alert">{{ actionError }}</p>
 
     <p v-if="loading" class="state-message">Chargement des échanges…</p>
@@ -149,9 +200,20 @@ onMounted(loadExchanges);
             :busy="busyId === exchange.id"
             @accept="respond($event, 'accept')"
             @decline="respond($event, 'decline')"
+            @view="viewedId = $event"
         />
       </li>
     </ul>
+
+    <ExchangeDetailModal
+        v-if="viewedExchange"
+        :exchange="viewedExchange"
+        :my-username="myUsername"
+        :busy="busyId === viewedExchange.id"
+        @close="viewedId = ''"
+        @accept="respond($event, 'accept')"
+        @decline="respond($event, 'decline')"
+    />
 
     <ProposeExchangeModal
         v-if="showPropose"
@@ -209,6 +271,9 @@ onMounted(loadExchanges);
   font-weight: 700;
   cursor: pointer;
 }
+
+.follow { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 20px; }
+.follow__group { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 

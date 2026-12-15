@@ -1,13 +1,13 @@
 <script setup>
 import { computed } from 'vue';
 
-// exchange : { id, state, player: { username }, give: [instance], receive: [instance] }
+// exchange : { id, state, direction, createdAt, player: { username }, give: [instance], receive: [instance] }
 // state : 'pending_me' | 'pending_them' | 'accepted' | 'declined' | 'cancelled'
 const props = defineProps({
   exchange: { type: Object, required: true },
   busy: { type: Boolean, default: false }, // une réponse est en cours d'envoi
 });
-const emit = defineEmits(['accept', 'decline']);
+const emit = defineEmits(['accept', 'decline', 'view']);
 
 const STATE_LABELS = {
   pending_me: 'En attente de ta réponse',
@@ -20,11 +20,23 @@ const STATE_LABELS = {
 const stateLabel = computed(() => STATE_LABELS[props.exchange.state] ?? '');
 const initial = computed(() => props.exchange.player?.username?.charAt(0).toUpperCase() ?? '?');
 const nf = new Intl.NumberFormat('fr-FR');
+const directionLabel = computed(() => (props.exchange.direction === 'sent' ? 'Envoyée' : 'Reçue'));
+const dateLabel = computed(() =>
+    props.exchange.createdAt
+        ? new Date(props.exchange.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
+        : '',
+);
 
 // Lignes affichées dans une colonne : titres des cartes, puis les pièces s'il y en a
+// Chaque ligne a un texte et une infobulle (artiste, rareté) pour bien identifier la carte
 function lines(items, coins) {
-  const rows = items.map((item) => item.card?.title).filter(Boolean);
-  if (coins > 0) rows.push(`◎ ${nf.format(coins)} pièces`);
+  const rows = items
+      .filter((item) => item.card?.title)
+      .map((item) => ({
+        text: item.card.title,
+        tip: [item.card.title, item.card.artist, item.card.rarity].filter(Boolean).join(' · '),
+      }));
+  if (coins > 0) rows.push({ text: `◎ ${nf.format(coins)} pièces`, tip: `${nf.format(coins)} pièces` });
   return rows;
 }
 const giveTitles = computed(() => lines(props.exchange.give, props.exchange.giveCoins ?? 0));
@@ -38,11 +50,16 @@ const receiveTitles = computed(() => lines(props.exchange.receive, props.exchang
       <span class="username">{{ exchange.player.username }}</span>
     </div>
 
+    <div class="meta">
+      <span class="tag" :class="`tag--${exchange.direction}`">{{ directionLabel }}</span>
+      <span class="date">{{ dateLabel }}</span>
+    </div>
+
     <div class="swap">
       <div class="slot" :class="{ 'slot--empty': !giveTitles.length }">
         <span class="slot__label">Tu donnes</span>
         <ul v-if="giveTitles.length">
-          <li v-for="(title, i) in giveTitles" :key="i">{{ title }}</li>
+          <li v-for="(row, i) in giveTitles" :key="i" :title="row.tip">{{ row.text }}</li>
         </ul>
         <span v-else class="slot__none">Rien</span>
       </div>
@@ -52,7 +69,7 @@ const receiveTitles = computed(() => lines(props.exchange.receive, props.exchang
       <div class="slot" :class="{ 'slot--empty': !receiveTitles.length }">
         <span class="slot__label">Tu reçois</span>
         <ul v-if="receiveTitles.length">
-          <li v-for="(title, i) in receiveTitles" :key="i">{{ title }}</li>
+          <li v-for="(row, i) in receiveTitles" :key="i" :title="row.tip">{{ row.text }}</li>
         </ul>
         <span v-else class="slot__none">Rien</span>
       </div>
@@ -66,7 +83,7 @@ const receiveTitles = computed(() => lines(props.exchange.receive, props.exchang
       <button type="button" class="decline" :disabled="busy" @click="emit('decline', exchange.id)">Refuser</button>
     </div>
 
-    <button type="button" class="view">Voir</button>
+    <button type="button" class="view" @click="emit('view', exchange.id)">Voir</button>
   </article>
 </template>
 
@@ -102,6 +119,18 @@ const receiveTitles = computed(() => lines(props.exchange.receive, props.exchang
   font-weight: 700;
 }
 .username { font-size: .8rem; font-weight: 600; }
+
+.meta { display: grid; gap: 4px; justify-items: start; min-width: 78px; }
+.tag {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .65rem;
+  font-weight: 700;
+}
+.tag--sent { color: var(--muted); }
+.tag--received { color: var(--accent); border-color: var(--accent); }
+.date { color: var(--muted); font-size: .68rem; }
 
 .swap { display: flex; align-items: center; gap: 14px; }
 
