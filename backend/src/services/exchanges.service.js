@@ -2,8 +2,9 @@ import crypto from 'node:crypto';
 import * as exchangesRepository from '../repositories/exchanges.repository.js';
 import * as collectionsRepository from '../repositories/collections.repository.js';
 import * as transactionsRepository from '../repositories/transactions.repository.js';
-import { readUsers, saveUsers } from '../repositories/users.repository.js';
+import { readUsers, stageUsers } from '../repositories/users.repository.js';
 import { withLock } from '../utils/json-lock.js';
+import { commitTogether } from '../utils/json-store.js';
 
 const MAX_CARDS_PER_SIDE = 6;
 const MAX_MESSAGE_LENGTH = 200;
@@ -337,12 +338,14 @@ export function acceptExchange(playerId, exchangeId) {
             }
         }
 
-        // Cartes et soldes d'abord, statut en dernier : si l'écriture s'interrompt entre deux,
-        // l'échange reste « en attente » et sa revérification le fermera au lieu de rejouer le transfert.
-        await collectionsRepository.saveAll(collections);
-        await saveUsers(users);
-        await transactionsRepository.saveAll(transactions);
-        await exchangesRepository.saveAll(exchanges);
+        // Les 4 fichiers sont préparés puis remplacés d'un coup (voir utils/json-store.js) :
+        // si la préparation échoue, rien n'est modifié.
+        await commitTogether([
+            collectionsRepository.stageAll(collections),
+            stageUsers(users),
+            transactionsRepository.stageAll(transactions),
+            exchangesRepository.stageAll(exchanges),
+        ]);
         return exchange;
     });
 }

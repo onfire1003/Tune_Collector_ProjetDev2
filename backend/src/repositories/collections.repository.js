@@ -7,6 +7,7 @@ modification date   :   01.12.2026
 -----------------------------------------------------------------------------------------------------------------------
 */
 import fs from 'node:fs/promises';
+import { stageJson } from '../utils/json-store.js';
 import { withLock } from '../utils/json-lock.js';
 
 const FILE = new URL('../../data/collections.json', import.meta.url);
@@ -34,6 +35,9 @@ async function readCollections() {
 async function saveCollections(collections) {
     await fs.writeFile(FILE, JSON.stringify(collections, null, 2), 'utf8');
 }
+
+// prépare l'écriture sans remplacer le fichier (voir utils/json-store.js)
+export const stageAll = (collections) => stageJson(FILE, collections);
 
 /** Retourne toutes les cartes obtenues par un joueur. */
 export async function getByPlayerId(playerId) {

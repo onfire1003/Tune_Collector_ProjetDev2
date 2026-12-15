@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { stageJson } from '../utils/json-store.js';
 import { withLock } from '../utils/json-lock.js';
 
 const FILE = new URL('../../data/exchanges.json', import.meta.url);
@@ -26,6 +27,9 @@ async function readExchanges() {
 async function saveExchanges(exchanges) {
     await fs.writeFile(FILE, JSON.stringify(exchanges, null, 2), 'utf8');
 }
+
+// prépare l'écriture sans remplacer le fichier (voir utils/json-store.js)
+export const stageAll = (exchanges) => stageJson(FILE, exchanges);
 
 // pour les services qui doivent tout lire/écrire dans un seul verrou (le withLock c'est le service qui le prend)
 export { readExchanges as getAll, saveExchanges as saveAll };
