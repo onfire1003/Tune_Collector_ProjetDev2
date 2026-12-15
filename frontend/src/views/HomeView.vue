@@ -1,13 +1,51 @@
 <script setup>
+import { computed, onMounted, ref } from 'vue';
 import { useAuth } from '../composables/useAuth.js';
+import { refreshCredits } from '../composables/useCredits.js';
+import { fetchMyPacks, openMyPack } from '../services/packs.service.js';
+import PackOpening from '../components/PackOpening.vue';
 
 const { user } = useAuth();
 
-// TODO : à brancher sur l'API des paquets (user story "ouverture de paquet").
-const packs = { available: 10, max: 10 };
+const MAX_FREE_PACKS = 10;
+// { packs, credits, price, cardsPerPack } renvoyé par le serveur
+const status = ref(null);
+const opening = ref(false);
+const openedCards = ref(null);
+const error = ref('');
 
-function openPack() {
-  // TODO : appeler l'API d'ouverture de paquet quand elle existera
+const canOpen = computed(() => Boolean(status.value)
+    && (status.value.packs > 0 || status.value.credits >= status.value.price));
+
+async function loadStatus() {
+  if (!user.value) return;
+  const res = await fetchMyPacks().catch(() => null);
+  status.value = res?.ok ? res.data : null;
+}
+
+onMounted(loadStatus);
+
+async function openPack() {
+  if (opening.value || !canOpen.value) return;
+  opening.value = true;
+  error.value = '';
+
+  try {
+    const res = await openMyPack();
+    if (!res.ok) {
+      error.value = res.data?.error ?? 'Impossible d\'ouvrir le paquet.';
+      return;
+    }
+
+    const { cards, ...rest } = res.data;
+    status.value = rest;
+    openedCards.value = cards;
+    refreshCredits(); // le paquet a peut-être été payé en crédits
+  } catch {
+    error.value = 'Serveur injoignable, réessaie dans un instant.';
+  } finally {
+    opening.value = false;
+  }
 }
 </script>
 
@@ -49,7 +87,8 @@ function openPack() {
     <button
       v-if="user"
       class="pack-button"
-      :disabled="packs.available === 0"
+      :disabled="!canOpen || opening"
+      :aria-busy="opening"
       @click="openPack"
       aria-label="Ouvrir un paquet"
     >
@@ -61,12 +100,20 @@ function openPack() {
       <img src="/paquet.png" alt="Se connecter pour ouvrir un paquet" />
     </RouterLink>
 
-    <div class="stock">
+    <p v-if="opening" class="info">Ouverture du paquet…</p>
+    <p v-else-if="error" class="info info--error" role="alert">{{ error }}</p>
+
+    <div v-if="status" class="stock">
       <span class="count">
-        <strong>{{ packs.available }}</strong> / {{ packs.max }}
+        <strong>{{ status.packs }}</strong> / {{ MAX_FREE_PACKS }}
       </span>
       <span class="stock-label">paquets disponibles</span>
+      <span v-if="status.packs === 0" class="stock-label">
+        Paquet suivant : {{ status.price }} crédits
+      </span>
     </div>
+
+    <PackOpening v-if="openedCards" :cards="openedCards" @close="openedCards = null" />
   </section>
 </template>
 
@@ -189,6 +236,16 @@ h1 {
 .count strong {
   color: var(--accent);
   font-weight: 800;
+}
+
+.info {
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.info--error {
+  color: #ff7a7a;
 }
 
 .stock-label {
