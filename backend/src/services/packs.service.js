@@ -14,6 +14,9 @@ import * as collectionsRepository from '../repositories/collections.repository.j
 import * as packsRepository from '../repositories/packs.repository.js';
 import { readUsers, saveUsers } from '../repositories/users.repository.js';
 import { withLock } from '../utils/json-lock.js';
+import {
+    MAX_FREE_PACKS, PACK_INTERVAL_MS, regeneratePacks, consumePack, msUntilNextPack
+} from './pack-regeneration.js';
 
 export const CARDS_PER_PACK = 5;
 // Prix d'un paquet quand le joueur n'a plus de paquet gratuit
@@ -43,21 +46,31 @@ function packError(message, statusCode, code) {
 
 const pick = (list) => list[crypto.randomInt(list.length)];
 
-/** Paquets gratuits et crédits du joueur. */
+/** Paquets gratuits (régénérés), crédits et délai avant le prochain paquet gratuit. */
 export async function getPackStatus(playerId) {
-    const users = await readUsers();
-    const user = users.find(u => u.id === playerId);
+    return withLock(async () => {
+        const users = await readUsers();
+        const user = users.find(u => u.id === playerId);
 
-    if (!user) {
-        throw packError('Joueur introuvable.', 404, 'USER_NOT_FOUND');
-    }
+        if (!user) {
+            throw packError('Joueur introuvable.', 404, 'USER_NOT_FOUND');
+        }
 
-    return {
-        packs: user.packs ?? 0,
-        credits: user.credits ?? 0,
-        price: PACK_PRICE,
-        cardsPerPack: CARDS_PER_PACK
-    };
+        const now = Date.now();
+        if (regeneratePacks(user, now)) {
+            await saveUsers(users);
+        }
+
+        return {
+            packs: user.packs ?? 0,
+            maxPacks: MAX_FREE_PACKS,
+            nextPackInMs: msUntilNextPack(user, now),
+            packIntervalMs: PACK_INTERVAL_MS,
+            credits: user.credits ?? 0,
+            price: PACK_PRICE,
+            cardsPerPack: CARDS_PER_PACK
+        };
+    });
 }
 
 /** Tire une carte Deezer au hasard (type et artiste aléatoires). */
@@ -86,12 +99,17 @@ async function payForPack(playerId) {
             throw packError('Joueur introuvable.', 404, 'USER_NOT_FOUND');
         }
 
+        const now = Date.now();
+        const regenerated = regeneratePacks(user, now);
+
         if (!Number.isSafeInteger(user.packs) || user.packs <= 0) {
+            if (regenerated) {
+                await saveUsers(users);
+            }
             return false;
         }
 
-        user.packs -= 1;
-        user.lastPackAt = new Date().toISOString();
+        consumePack(user, now);
         await saveUsers(users);
         return true;
     });
@@ -115,7 +133,8 @@ async function refund(playerId, paidWith) {
         const users = await readUsers();
         const user = users.find(u => u.id === playerId);
         if (user) {
-            user.packs = (user.packs ?? 0) + 1;
+            regeneratePacks(user);
+            user.packs = Math.min(MAX_FREE_PACKS, (user.packs ?? 0) + 1);
             await saveUsers(users);
         }
     });

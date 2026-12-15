@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useAuth } from '../composables/useAuth.js';
 import { refreshCredits } from '../composables/useCredits.js';
 import { fetchMyPacks, openMyPack } from '../services/packs.service.js';
@@ -7,23 +7,56 @@ import PackOpening from '../components/PackOpening.vue';
 
 const { user } = useAuth();
 
-const MAX_FREE_PACKS = 10;
-// { packs, credits, price, cardsPerPack } renvoyé par le serveur
+// { packs, maxPacks, nextPackInMs, credits, price, cardsPerPack } renvoyé par le serveur
 const status = ref(null);
 const opening = ref(false);
 const openedCards = ref(null);
 const error = ref('');
 
+// Prochain paquet gratuit : heure locale calculée à partir du délai donné par le serveur
+const nextPackAt = ref(null);
+const now = ref(Date.now());
+let timer = null;
+let refreshing = false;
+
 const canOpen = computed(() => Boolean(status.value)
     && (status.value.packs > 0 || status.value.credits >= status.value.price));
+
+const countdown = computed(() => {
+  if (nextPackAt.value === null) return '';
+  const seconds = Math.max(0, Math.ceil((nextPackAt.value - now.value) / 1000));
+  const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const ss = String(seconds % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+});
+
+function applyStatus(data) {
+  status.value = data;
+  nextPackAt.value = data?.nextPackInMs == null ? null : Date.now() + data.nextPackInMs;
+}
 
 async function loadStatus() {
   if (!user.value) return;
   const res = await fetchMyPacks().catch(() => null);
-  status.value = res?.ok ? res.data : null;
+  applyStatus(res?.ok ? res.data : null);
 }
 
-onMounted(loadStatus);
+async function tick() {
+  now.value = Date.now();
+  // Le minuteur est écoulé : on redemande au serveur le nouveau nombre de paquets
+  if (nextPackAt.value !== null && now.value >= nextPackAt.value && !refreshing && !opening.value) {
+    refreshing = true;
+    await loadStatus();
+    refreshing = false;
+  }
+}
+
+onMounted(() => {
+  loadStatus();
+  timer = setInterval(tick, 1000);
+});
+
+onUnmounted(() => clearInterval(timer));
 
 async function openPack() {
   if (opening.value || !canOpen.value) return;
@@ -38,7 +71,7 @@ async function openPack() {
     }
 
     const { cards, ...rest } = res.data;
-    status.value = rest;
+    applyStatus(rest);
     openedCards.value = cards;
     refreshCredits(); // le paquet a peut-être été payé en crédits
   } catch {
@@ -105,9 +138,12 @@ async function openPack() {
 
     <div v-if="status" class="stock">
       <span class="count">
-        <strong>{{ status.packs }}</strong> / {{ MAX_FREE_PACKS }}
+        <strong>{{ status.packs }}</strong> / {{ status.maxPacks }}
       </span>
       <span class="stock-label">paquets disponibles</span>
+      <span v-if="countdown" class="stock-label">
+        Prochain paquet gratuit dans <strong>{{ countdown }}</strong>
+      </span>
       <span v-if="status.packs === 0" class="stock-label">
         Paquet suivant : {{ status.price }} crédits
       </span>
