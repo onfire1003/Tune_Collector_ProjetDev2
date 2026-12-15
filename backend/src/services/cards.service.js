@@ -152,6 +152,67 @@ export async function getCardById(type, id) {
     return cardsRepository.save(card);
 }
 
+// Détails Deezer gardés en mémoire (genre, durée, label…), ils changent très rarement
+const EXTRAS_TTL = 24 * 60 * 60 * 1000;
+const extrasCache = new Map();
+
+/**
+ * Infos supplémentaires pour la page de détail d'une carte : genre, durée, label, etc.
+ * Ne casse jamais la page : si Deezer ne répond pas, on renvoie null.
+ */
+export async function getCardExtras(type, id) {
+    const key = `${type}:${id}`;
+    const cached = extrasCache.get(key);
+
+    if (cached && Date.now() - cached.at < EXTRAS_TTL) {
+        return cached.value;
+    }
+
+    try {
+        let extras;
+
+        if (type === 'track') {
+            const track = await deezerService.getById('track', id);
+            // le genre et le label sont sur l'album du titre
+            const album = track.album?.id
+                ? await deezerService.getById('album', track.album.id).catch(() => null)
+                : null;
+
+            extras = {
+                genre: album?.genres?.data?.[0]?.name ?? null,
+                duration: track.duration ?? null,
+                label: album?.label ?? null,
+                trackCount: null,
+                albumCount: null
+            };
+        } else if (type === 'album') {
+            const album = await deezerService.getById('album', id);
+
+            extras = {
+                genre: album.genres?.data?.[0]?.name ?? null,
+                duration: album.duration ?? null,
+                label: album.label ?? null,
+                trackCount: album.nb_tracks ?? null,
+                albumCount: null
+            };
+        } else {
+            const artist = await deezerService.getById('artist', id);
+
+            extras = {
+                genre: null,
+                duration: null,
+                label: null,
+                trackCount: null,
+                albumCount: artist.nb_album ?? null
+            };
+        }
+
+        extrasCache.set(key, { at: Date.now(), value: extras });
+        return extras;
+    } catch {
+        return null;
+    }
+}
 
 /**
  * Récupère les albums d'un artiste.

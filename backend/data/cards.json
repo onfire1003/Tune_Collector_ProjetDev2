@@ -1,1 +1,80 @@
-[]
+[
+    {
+        "deezerId": 1,
+        "type": "artist",
+        "title": "The Beatles",
+        "artist": "The Beatles",
+        "image": "https://cdn-images.dzcdn.net/images/artist/16925ed8f96eb621ecd56c2c8ba3da6e/1000x1000-000000-80-0-0.jpg",
+        "releaseDate": null,
+        "deezerUrl": "https://www.deezer.com/artist/1",
+        "popularity": 8197263,
+        "updatedAt": "2026-12-08T14:18:53.457Z",
+        "album": null,
+        "recordType": null,
+        "rarity": "platine"
+    },
+    {
+        "deezerId": 3,
+        "type": "artist",
+        "title": "Snoop Dogg",
+        "artist": "Snoop Dogg",
+        "image": "https://cdn-images.dzcdn.net/images/artist/ecee555cd9f4af2617272852ff8562d2/1000x1000-000000-80-0-0.jpg",
+        "releaseDate": null,
+        "deezerUrl": "https://www.deezer.com/artist/3",
+        "popularity": 8003881,
+        "updatedAt": "2026-11-24T15:33:53.139Z"
+    },
+    {
+        "deezerId": 27,
+        "type": "artist",
+        "title": "Daft Punk",
+        "artist": "Daft Punk",
+        "image": "https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea7b543/1000x1000-000000-80-0-0.jpg",
+        "releaseDate": null,
+        "deezerUrl": "https://www.deezer.com/artist/27",
+        "popularity": 5243484,
+        "updatedAt": "2026-11-24T15:33:57.938Z"
+    },
+    {
+        "deezerId": 2,
+        "type": "artist",
+        "title": "The Clash",
+        "artist": "The Clash",
+        "image": "https://cdn-images.dzcdn.net/images/artist/82a5fe6ba783cf618d5394ae0b8129b9/1000x1000-000000-80-0-0.jpg",
+        "releaseDate": null,
+        "deezerUrl": "https://www.deezer.com/artist/2",
+        "popularity": 1689163,
+        "updatedAt": "2026-12-08T14:44:23.306Z",
+        "album": null,
+        "recordType": null,
+        "rarity": "rare"
+    },
+    {
+        "deezerId": 302127,
+        "type": "album",
+        "title": "Discovery",
+        "artist": "Daft Punk",
+        "album": null,
+        "recordType": "album",
+        "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+        "releaseDate": "2001-03-07",
+        "deezerUrl": "https://www.deezer.com/album/302127",
+        "popularity": 347189,
+        "rarity": "diamant",
+        "updatedAt": "2026-12-08T15:13:25.071Z"
+    },
+    {
+        "deezerId": 3135556,
+        "type": "track",
+        "title": "Harder, Better, Faster, Stronger",
+        "artist": "Daft Punk",
+        "album": "Discovery",
+        "recordType": null,
+        "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+        "releaseDate": "2001-03-12",
+        "deezerUrl": "https://www.deezer.com/track/3135556",
+        "popularity": 810329,
+        "rarity": "or",
+        "updatedAt": "2026-12-15T10:08:36.368Z"
+    }
+]
