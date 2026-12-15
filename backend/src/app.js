@@ -15,6 +15,7 @@ import creditsRoutes from './routes/credits.routes.js';   // avec les autres imp
 import authRoutes from './routes/auth.routes.js';
 import cardsRoutes from './routes/cards.routes.js';
 import collectionRoutes from './routes/collection.routes.js';
+import auctionsRoutes from './routes/auctions.routes.js';
 import packsRoutes from './routes/packs.routes.js';
 
 export function createApp() {
@@ -30,6 +31,7 @@ export function createApp() {
     app.use('/api/cards', cardsRoutes);
     app.use('/api/collections', collectionRoutes);
     app.use('/api/credits', creditsRoutes);
+    app.use('/api/auctions', auctionsRoutes);
     app.use('/api/packs', packsRoutes);
 
     // Route de vérification

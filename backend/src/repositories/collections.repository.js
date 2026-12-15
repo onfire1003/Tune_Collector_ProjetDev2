@@ -53,3 +53,6 @@ export function add(cardInstance) {
         return cardInstance;
     });
 }
+
+// pour les services qui doivent tout lire/écrire dans un seul verrou (enchères…)
+export { readCollections as getAll, saveCollections as saveAll };
