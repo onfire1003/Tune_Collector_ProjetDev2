@@ -36,6 +36,8 @@ onMounted(async () => {
   }
 });
 
+// clic sur une carte : page de détail de cette instance
+const openCard = (item) => router.push({ name: 'card-detail', params: { id: item.id } });
 const countByType = (type) => items.value.filter((item) => item.card.type === type).length;
 const summary = computed(
     () => `${items.value.length} cartes · ${countByType('track')} titres · ${countByType('album')} albums · ${countByType('artist')} artistes`,
@@ -79,7 +81,18 @@ const summary = computed(
       </p>
 
       <div v-else class="collection-grid">
-        <MusicCard v-for="item in items" :key="item.id" :card="item.card" />
+        <div
+            v-for="item in items"
+            :key="item.id"
+            class="card-link"
+            role="link"
+            tabindex="0"
+            :aria-label="`Voir le détail de ${item.card.title}`"
+            @click="openCard(item)"
+            @keydown.enter="openCard(item)"
+        >
+          <MusicCard :card="item.card" />
+        </div>
       </div>
     </div>
   </section>
@@ -147,6 +160,14 @@ button {
   gap: 32px;
   align-items: start;
 }
+
+.card-link {
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform .18s ease;
+}
+.card-link:hover { transform: translateY(-6px); }
+.card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .state-message { margin: 48px 0; color: var(--muted); text-align: center; font-size: .9rem; }
 .state-message--error { color: #ff7a7a; }
 

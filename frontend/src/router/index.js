@@ -6,6 +6,7 @@ import LoginView from '../views/LoginView.vue';
 import RegisterView from '../views/RegisterView.vue';
 import ProfileView from '../views/ProfileView.vue';
 import CollectionView from '../views/CollectionView.vue';
+import CardDetailView from '../views/CardDetailView.vue';
 import MarketView from '../views/MarketView.vue';
 import AuctionsView from '../views/AuctionsView.vue';
 
@@ -19,6 +20,7 @@ const router = createRouter({
     { path: '/marche', name: 'market', component: MarketView, meta: { requiresAuth: true } },
     { path: '/marche/:id', name: 'auction', component: AuctionsView, meta: { requiresAuth: true } },
     { path: '/collection', name: 'collection', component: CollectionView, meta: { requiresAuth: true } },
+    { path: '/collection/:id', name: 'card-detail', component: CardDetailView, meta: { requiresAuth: true } },
   ],
 });
 

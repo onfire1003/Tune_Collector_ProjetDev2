@@ -1,1 +1,230 @@
-[]
+[
+  {
+    "id": "5637b122-1b07-417f-9704-e01ea2aa4ec2",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 1,
+      "type": "artist",
+      "title": "The Beatles",
+      "artist": "The Beatles",
+      "image": "https://cdn-images.dzcdn.net/images/artist/16925ed8f96eb621ecd56c2c8ba3da6e/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/1",
+      "popularity": 8190119,
+      "updatedAt": "2026-12-01T15:14:25.096Z",
+      "album": null,
+      "recordType": null,
+      "rarity": "platine"
+    },
+    "acquiredAt": "2026-12-01T15:14:25.099Z"
+  },
+  {
+    "id": "97dd7e46-e031-4a7b-a1b8-39974a26c073",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 1,
+      "type": "artist",
+      "title": "The Beatles",
+      "artist": "The Beatles",
+      "image": "https://cdn-images.dzcdn.net/images/artist/16925ed8f96eb621ecd56c2c8ba3da6e/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/1",
+      "popularity": 8197263,
+      "updatedAt": "2026-12-08T14:18:53.457Z",
+      "album": null,
+      "recordType": null,
+      "rarity": "platine"
+    },
+    "acquiredAt": "2026-12-08T14:18:53.459Z"
+  },
+  {
+    "id": "ebf00200-412a-44bb-bb23-bbe77e7cdaf5",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 1,
+      "type": "artist",
+      "title": "The Beatles",
+      "artist": "The Beatles",
+      "image": "https://cdn-images.dzcdn.net/images/artist/16925ed8f96eb621ecd56c2c8ba3da6e/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/1",
+      "popularity": 8197263,
+      "updatedAt": "2026-12-08T14:18:53.457Z",
+      "album": null,
+      "recordType": null,
+      "rarity": "platine"
+    },
+    "acquiredAt": "2026-12-08T14:20:04.659Z"
+  },
+  {
+    "id": "b5cf3e9c-4b2d-43c8-8c31-6e690db1e299",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 1,
+      "type": "artist",
+      "title": "The Beatles",
+      "artist": "The Beatles",
+      "image": "https://cdn-images.dzcdn.net/images/artist/16925ed8f96eb621ecd56c2c8ba3da6e/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/1",
+      "popularity": 8197263,
+      "updatedAt": "2026-12-08T14:18:53.457Z",
+      "album": null,
+      "recordType": null,
+      "rarity": "platine"
+    },
+    "acquiredAt": "2026-12-08T14:20:42.226Z"
+  },
+  {
+    "id": "5ad7a053-3a5d-4ccb-aba5-51e046b00bd9",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 2,
+      "type": "artist",
+      "title": "The Clash",
+      "artist": "The Clash",
+      "image": "https://cdn-images.dzcdn.net/images/artist/82a5fe6ba783cf618d5394ae0b8129b9/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/2",
+      "popularity": 1689163,
+      "updatedAt": "2026-12-08T14:44:23.306Z",
+      "album": null,
+      "recordType": null,
+      "rarity": "rare"
+    },
+    "acquiredAt": "2026-12-08T14:44:23.308Z"
+  },
+  {
+    "id": "11164564-0ae8-410c-9780-c3c011df51eb",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 302127,
+      "type": "album",
+      "title": "Discovery",
+      "artist": "Daft Punk",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-03-07",
+      "deezerUrl": "https://www.deezer.com/album/302127",
+      "popularity": 347189,
+      "rarity": "diamant",
+      "updatedAt": "2026-12-08T15:13:25.071Z"
+    },
+    "acquiredAt": "2026-12-08T15:13:25.074Z"
+  },
+  {
+    "id": "eb7f2079-b107-4746-945e-2da21d9ce4e3",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 3135556,
+      "type": "track",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-03-12",
+      "deezerUrl": "https://www.deezer.com/track/3135556",
+      "popularity": 810329,
+      "rarity": "or",
+      "updatedAt": "2026-12-08T15:13:51.945Z"
+    },
+    "acquiredAt": "2026-12-08T15:13:51.948Z"
+  },
+  {
+    "id": "a60e7f77-8434-4c70-969f-d93dd1d53108",
+    "playerId": "69e799fc-7e54-452c-8229-6edf8f05a95f",
+    "card": {
+      "deezerId": 3135556,
+      "type": "track",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-03-12",
+      "deezerUrl": "https://www.deezer.com/track/3135556",
+      "popularity": 810329,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T10:08:36.368Z"
+    },
+    "acquiredAt": "2026-12-15T10:08:36.370Z"
+  },
+  {
+    "id": "32d997cb-0961-44d7-8093-8b56827e24c3",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3135556,
+      "type": "track",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-03-12",
+      "deezerUrl": "https://www.deezer.com/track/3135556",
+      "popularity": 810329,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T10:08:36.368Z"
+    },
+    "acquiredAt": "2026-12-15T10:22:06.497Z"
+  },
+  {
+    "id": "05c3c018-2150-445d-8fa1-415b0f3e29b7",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3135556,
+      "type": "track",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-03-12",
+      "deezerUrl": "https://www.deezer.com/track/3135556",
+      "popularity": 810329,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T10:08:36.368Z"
+    },
+    "acquiredAt": "2026-12-15T10:30:37.310Z"
+  },
+  {
+    "id": "30b66f90-72ca-4aa8-80b7-a97a1f609494",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3135556,
+      "type": "track",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-03-12",
+      "deezerUrl": "https://www.deezer.com/track/3135556",
+      "popularity": 810329,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T10:08:36.368Z"
+    },
+    "acquiredAt": "2026-12-15T10:30:38.261Z"
+  },
+  {
+    "id": "8f5b993e-8e43-4c1e-aeb1-c8bc6ae64da3",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3135556,
+      "type": "track",
+      "title": "Harder, Better, Faster, Stronger",
+      "artist": "Daft Punk",
+      "album": "Discovery",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-03-12",
+      "deezerUrl": "https://www.deezer.com/track/3135556",
+      "popularity": 810329,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T10:08:36.368Z"
+    },
+    "acquiredAt": "2026-12-15T10:30:39.062Z"
+  }
+]
