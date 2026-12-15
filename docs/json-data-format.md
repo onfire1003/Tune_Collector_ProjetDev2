@@ -42,11 +42,12 @@ Les 3 types de cartes ont tous les mêmes champs. Un champ qui ne concerne pas l
 Calculée par `getRarity(type, popularity)` dans `backend/src/services/rarity.service.js`.
 Les seuils sont réglés sur les cartes tirées dans les paquets (les 50 artistes de `packs.service.js`),
 mesurées sur 1250 titres, 300 albums et 50 artistes en décembre 2026. Ils donnent environ
-61 % Commun, 24 % Rare, 9 % Or, 4 % Platine et 1 % Diamant.
+61 % Commun, 24 % Rare, 9 % Or, 5 % Platine et 0,5 % Diamant. Aucun des 50 artistes des paquets
+n'atteint le seuil Diamant artiste : dans un paquet, le Diamant vient d'un album ou d'un titre.
 
 | Rareté | Artiste (fans) | Album (fans) | Titre (rank) |
 |---|---|---|---|
-| Diamant | 20 000 000 | 450 000 | 945 000 |
+| Diamant | 30 000 000 | 500 000 | 950 000 |
 | Platine | 8 000 000 | 140 000 | 860 000 |
 | Or | 6 000 000 | 60 000 | 780 000 |
 | Rare | 1 750 000 | 12 000 | 670 000 |
