@@ -40,14 +40,16 @@ Les 3 types de cartes ont tous les mêmes champs. Un champ qui ne concerne pas l
 ### Rareté
 
 Calculée par `getRarity(type, popularity)` dans `backend/src/services/rarity.service.js`.
-Les seuils sont réglés pour obtenir environ 60 % Commun, 25 % Rare, 10 % Or, 4 % Platine et 1 % Diamant sur du rap US.
+Les seuils sont réglés sur les cartes tirées dans les paquets (les 50 artistes de `packs.service.js`),
+mesurées sur 1250 titres, 300 albums et 50 artistes en décembre 2026. Ils donnent environ
+61 % Commun, 24 % Rare, 9 % Or, 4 % Platine et 1 % Diamant.
 
 | Rareté | Artiste (fans) | Album (fans) | Titre (rank) |
 |---|---|---|---|
-| Diamant | 10 000 000 | 250 000 | 940 000 |
-| Platine | 6 000 000 | 100 000 | 865 000 |
-| Or | 3 500 000 | 35 000 | 770 000 |
-| Rare | 1 250 000 | 7 500 | 620 000 |
+| Diamant | 20 000 000 | 450 000 | 945 000 |
+| Platine | 8 000 000 | 140 000 | 860 000 |
+| Or | 6 000 000 | 60 000 | 780 000 |
+| Rare | 1 750 000 | 12 000 | 670 000 |
 | Commun | en dessous | en dessous | en dessous |
 
 Une carte sans popularité connue est `commun`. C'est le cas des albums trouvés avec `/search/album` : Deezer n'y donne pas le nombre de fans. Il faut passer par `/album/{id}` pour l'avoir.

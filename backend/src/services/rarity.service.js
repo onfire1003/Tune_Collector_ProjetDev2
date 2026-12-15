@@ -4,13 +4,15 @@ export const RARITIES = ['commun', 'rare', 'or', 'platine', 'diamant'];
 
 // popularité mini pour chaque rareté
 // artist = nb_fan, album = fans, track = rank
-// réglé sur ~100 rappeurs US pour a/voir à peu près 60/25/10/4/1 %
+// réglé sur les cartes tirées dans les paquets (les 50 artistes de packs.service.js) :
+// échantillon de 1250 titres, 300 albums et 50 artistes en décembre 2026
+// => environ 61 % commun, 24 % rare, 9 % or, 4 % platine, 1 % diamant
 
 // definition des paramètres
-const THRESHOLDS = {
-    artist: { diamant: 10_000_000, platine: 6_000_000, or: 3_500_000, rare: 1_250_000 },
-    album: { diamant: 250_000, platine: 100_000, or: 35_000, rare: 7_500 },
-    track: { diamant: 940_000, platine: 865_000, or: 770_000, rare: 620_000 }
+export const THRESHOLDS = {
+    artist: { diamant: 20_000_000, platine: 8_000_000, or: 6_000_000, rare: 1_750_000 },
+    album: { diamant: 450_000, platine: 140_000, or: 60_000, rare: 12_000 },
+    track: { diamant: 945_000, platine: 860_000, or: 780_000, rare: 670_000 }
 };
 
 

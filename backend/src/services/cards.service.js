@@ -137,8 +137,9 @@ export async function getCardById(type, id) {
         const isCacheValid = now - lastUpdate < cacheDuration;
 
         if (isCacheValid) {
-            // Les données sont encore valides : on utilise le cache
-            return cachedCard;
+            // Les données sont encore valides : on utilise le cache,
+            // avec la rareté recalculée au cas où les seuils ont changé depuis
+            return { ...cachedCard, rarity: getRarity(type, cachedCard.popularity) };
         }
     }
 
