@@ -16,3 +16,7 @@ export const createExchange = ({ receiverId, giveIds, receiveIds, giveCoins, rec
         method: 'POST',
         body: { receiverId, giveIds, receiveIds, giveCoins, receiveCoins, message },
     });
+
+// Réponse du destinataire à une proposition reçue
+export const acceptExchange = (id) => request(`/api/exchanges/${encodeURIComponent(id)}/accept`, { method: 'POST' });
+export const declineExchange = (id) => request(`/api/exchanges/${encodeURIComponent(id)}/decline`, { method: 'POST' });

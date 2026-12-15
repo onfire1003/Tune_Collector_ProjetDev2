@@ -2,16 +2,19 @@
 import { computed } from 'vue';
 
 // exchange : { id, state, player: { username }, give: [instance], receive: [instance] }
-// state : 'pending_me' | 'pending_them' | 'accepted' | 'declined'
+// state : 'pending_me' | 'pending_them' | 'accepted' | 'declined' | 'cancelled'
 const props = defineProps({
   exchange: { type: Object, required: true },
+  busy: { type: Boolean, default: false }, // une réponse est en cours d'envoi
 });
+const emit = defineEmits(['accept', 'decline']);
 
 const STATE_LABELS = {
   pending_me: 'En attente de ta réponse',
   pending_them: 'En attente de sa réponse',
   accepted: 'Accepté',
   declined: 'Refusé',
+  cancelled: 'Annulé',
 };
 
 const stateLabel = computed(() => STATE_LABELS[props.exchange.state] ?? '');
@@ -57,6 +60,12 @@ const receiveTitles = computed(() => lines(props.exchange.receive, props.exchang
 
     <p class="state" :class="`state--${exchange.state}`">{{ stateLabel }}</p>
 
+    <!-- seul le destinataire peut répondre à une proposition en attente -->
+    <div v-if="exchange.state === 'pending_me'" class="answer">
+      <button type="button" class="accept" :disabled="busy" @click="emit('accept', exchange.id)">Accepter</button>
+      <button type="button" class="decline" :disabled="busy" @click="emit('decline', exchange.id)">Refuser</button>
+    </div>
+
     <button type="button" class="view">Voir</button>
   </article>
 </template>
@@ -98,6 +107,7 @@ const receiveTitles = computed(() => lines(props.exchange.receive, props.exchang
 
 .slot {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* sans ça, un long titre déborde de la case */
   align-content: center;
   gap: 4px;
   width: 170px;
@@ -119,6 +129,20 @@ const receiveTitles = computed(() => lines(props.exchange.receive, props.exchang
 .state { margin: 0 0 0 auto; font-size: .8rem; color: var(--muted); white-space: nowrap; }
 .state--pending_me { color: var(--accent); font-weight: 600; }
 .state--accepted { color: #9ee6c8; }
+.state--declined, .state--cancelled { color: #ff9b9b; }
+
+.answer { display: flex; gap: 8px; }
+.accept, .decline {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.accept { border: 1px solid var(--accent); background: var(--accent); color: #12203b; }
+.decline { border: 1px solid var(--border); background: transparent; color: var(--text); }
+.accept:disabled, .decline:disabled { opacity: .5; cursor: not-allowed; }
 
 .view {
   padding: 8px 18px;

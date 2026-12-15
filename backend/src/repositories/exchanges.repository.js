@@ -27,6 +27,9 @@ async function saveExchanges(exchanges) {
     await fs.writeFile(FILE, JSON.stringify(exchanges, null, 2), 'utf8');
 }
 
+// pour les services qui doivent tout lire/écrire dans un seul verrou (le withLock c'est le service qui le prend)
+export { readExchanges as getAll, saveExchanges as saveAll };
+
 /** Retourne les échanges dont le joueur est l'auteur ou le destinataire. */
 export async function getByPlayerId(playerId) {
     const exchanges = await readExchanges();
