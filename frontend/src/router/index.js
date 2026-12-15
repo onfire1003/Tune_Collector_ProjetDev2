@@ -1,4 +1,3 @@
-
 import { createRouter, createWebHistory } from 'vue-router';
 import { loadUser } from '../composables/useAuth.js';
 
@@ -15,7 +14,7 @@ const router = createRouter({
     { path: '/login', name: 'login', component: LoginView, meta: { guestOnly: true } },
     { path: '/register', name: 'register', component: RegisterView, meta: { guestOnly: true } },
     { path: '/profile', name: 'profile', component: ProfileView, meta: { requiresAuth: true } },
-    { path: '/collection', name: 'collection', component: CollectionView },
+    { path: '/collection', name: 'collection', component: CollectionView, meta: { requiresAuth: true } },
   ],
 });
 

@@ -1,17 +1,45 @@
 <script setup>
+import { computed, onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import MusicCard from '../components/MusicCard.vue';
+import { fetchMyCollection } from '../services/collection.service.js';
 
-// Carte temporaire : ce même composant servira ensuite dans un v-for
-// lorsque les cartes viendront de l'API.
-const exampleCard = {
-  id: 'example-humble',
-  type: 'track',
-  rarity: 'commun',
-  title: 'HUMBLE.',
-  artist: 'Kendrick Lamar',
-  album: 'DAMN.',
-  releaseDate: '2017-03-30',
-};
+const router = useRouter();
+
+// Instances de cartes du joueur connecté : { id, playerId, card, acquiredAt }
+const items = ref([]);
+const loading = ref(true);
+const error = ref('');
+
+onMounted(async () => {
+  try {
+    const res = await fetchMyCollection();
+
+    // session expirée entre-temps : retour à la connexion
+    if (res.status === 401) {
+      router.push({ name: 'login', query: { redirect: '/collection' } });
+      return;
+    }
+    if (!res.ok) {
+      error.value = res.data?.error ?? 'Impossible de charger la collection.';
+      return;
+    }
+
+    // plus récentes en premier
+    items.value = [...res.data.cards].sort(
+        (a, b) => new Date(b.acquiredAt) - new Date(a.acquiredAt),
+    );
+  } catch {
+    error.value = 'Serveur injoignable, réessaie dans un instant.';
+  } finally {
+    loading.value = false;
+  }
+});
+
+const countByType = (type) => items.value.filter((item) => item.card.type === type).length;
+const summary = computed(
+    () => `${items.value.length} cartes · ${countByType('track')} titres · ${countByType('album')} albums · ${countByType('artist')} artistes`,
+);
 </script>
 
 <template>
@@ -19,7 +47,7 @@ const exampleCard = {
     <div class="collection__inner">
       <header class="collection__heading">
         <h1>Ma collection</h1>
-        <p>128 cartes · 64 titres · 41 albums · 23 artistes</p>
+        <p>{{ summary }}</p>
       </header>
 
       <div class="search-area">
@@ -41,11 +69,17 @@ const exampleCard = {
         <button type="button">Artiste <strong>Tous</strong><span>⌄</span></button>
         <button type="button">Doublons <strong>Afficher</strong><span>⌄</span></button>
         <button type="button">Trier <strong>Plus récentes</strong><span>⌄</span></button>
-        <span class="card-count">128 cartes</span>
+        <span class="card-count">{{ items.length }} cartes</span>
       </div>
 
-      <div class="collection-grid">
-        <MusicCard :card="exampleCard" />
+      <p v-if="loading" class="state-message">Chargement de ta collection…</p>
+      <p v-else-if="error" class="state-message state-message--error" role="alert">{{ error }}</p>
+      <p v-else-if="!items.length" class="state-message">
+        Tu n'as encore aucune carte. Ouvre un paquet pour commencer ta collection !
+      </p>
+
+      <div v-else class="collection-grid">
+        <MusicCard v-for="item in items" :key="item.id" :card="item.card" />
       </div>
     </div>
   </section>
@@ -58,7 +92,7 @@ const exampleCard = {
   padding: 48px 32px 64px;
 }
 
-.collection__inner { max-width: 1220px; margin: 0 auto; }
+.collection__inner { max-width: 1680px; margin: 0 auto; }
 .collection__heading h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
 .collection__heading p { margin: 12px 0 32px; color: var(--muted); font-size: .9rem; }
 
@@ -105,12 +139,16 @@ button {
 .card-count { margin-left: auto; color: var(--muted); font-size: .72rem; }
 .collection-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 22px;
+  /* MusicCard est dimensionnée en em à partir de sa largeur : il lui faut une largeur fixe en px
+     (240px = taille de la maquette), pas un pourcentage, sinon la police tombe à ~6px. */
+  --card-width: 240px;
+  grid-template-columns: repeat(auto-fill, var(--card-width));
+  justify-content: center;
+  gap: 32px;
   align-items: start;
-  --card-width: 100%;
 }
-.collection-grid :deep(.card) { min-width: 0; }
+.state-message { margin: 48px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+.state-message--error { color: #ff7a7a; }
 
 @media (max-width: 680px) {
   .collection { padding: 32px 18px 48px; }
