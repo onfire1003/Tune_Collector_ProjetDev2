@@ -1,1 +1,132 @@
-[]
+[
+  {
+    "id": "366b4140-7355-4813-b10d-1273d4deffb2",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "54d9e404-697b-405a-9acf-248c2c49cfb8",
+      "9ad70197-2556-4742-a512-cdf4d926b611",
+      "7e0eb56b-b440-4604-b04a-61f87497b597",
+      "3162c3e4-bd2f-4db0-b79d-03fdade14e22",
+      "4dfa053b-d94e-4a91-a139-821d3d619c9e"
+    ],
+    "openedAt": "2026-12-15T13:20:56.005Z"
+  },
+  {
+    "id": "0a3bcd22-3caa-427e-af67-4f83df2dfd65",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "a7256cfc-e600-4f69-824e-cf9af04b2465",
+      "b71104de-8beb-4162-9473-7a7b8ad0836f",
+      "454bdc2d-4916-4f59-b482-9d29b4082ce3",
+      "696285e0-6fce-4a66-b9be-0f9e7b6e1382",
+      "9b7ec06b-e4c3-4c1c-9d6c-250f7aefe435"
+    ],
+    "openedAt": "2026-12-15T13:21:04.209Z"
+  },
+  {
+    "id": "e62cf089-38a3-4e08-ac5b-3ee59dc11ec5",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "5ea90f83-1aab-48bb-bb04-167022f50fc2",
+      "5a408088-e85c-4f0f-bd35-e795e258d330",
+      "78285fd2-204e-4353-a551-09184636f9c6",
+      "92cd0a77-7ee4-455f-bac9-4e5e6cdfcfde",
+      "e77063fc-ddaa-419e-bc34-6ad41d93b2de"
+    ],
+    "openedAt": "2026-12-15T13:21:12.280Z"
+  },
+  {
+    "id": "992f4b60-93fb-491f-9152-8d39a12904b3",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "4fb026ff-7e93-4314-8327-246e83c10bdb",
+      "7d25d681-4c1f-408d-bdf9-4777922c6695",
+      "e06a0030-f1c6-4627-970f-5ff6b18a0992",
+      "9d535f9d-af95-43cd-9282-137d89fb8d39",
+      "852384fb-3351-4358-ab3e-85e91f78c63d"
+    ],
+    "openedAt": "2026-12-15T13:21:16.165Z"
+  },
+  {
+    "id": "ca01e535-3b5f-4494-9918-d17132ce26cc",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "aa1b5ab3-e8d8-44fe-84b3-2ed795a0cdc7",
+      "43dbcd2c-7352-4213-a52c-b8b5573be08f",
+      "c4b85f0e-1cc5-4022-a5e3-d520f38d416d",
+      "5959caa1-fcdf-433e-a001-cc5c6a687047",
+      "ec893435-96ff-4492-9df1-790146647d88"
+    ],
+    "openedAt": "2026-12-15T13:21:17.919Z"
+  },
+  {
+    "id": "5ff42f53-ab25-4006-b642-b0644a647ef1",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "498fd1e8-cc93-4e1f-96c3-6af6ac90ed38",
+      "173682a9-791e-46b8-9206-49e12f5d8eb8",
+      "d844301c-eb55-45c9-ad59-fe59b9a6e31e",
+      "ea7e5dd2-cc13-4a25-b9bf-180bd82599a7",
+      "2f16ad90-63ff-4596-ad0e-39d38bbf916c"
+    ],
+    "openedAt": "2026-12-15T13:21:19.093Z"
+  },
+  {
+    "id": "5486e962-3302-4e6c-99d9-cd4dac54b59f",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "631211ea-2db7-4a0a-9802-487f327acc1d",
+      "2cae772d-5687-47db-a85d-87d1db33113b",
+      "bf226fc3-b4a9-4daa-aa85-2e4c207cfd26",
+      "54a1af48-ea44-4765-8fa5-15319e864948",
+      "b320ab58-b630-4648-9ac3-5acdef0948b2"
+    ],
+    "openedAt": "2026-12-15T13:21:31.935Z"
+  },
+  {
+    "id": "271ecded-2e75-4a97-8a7f-633ce189f09f",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "3cb60564-a7ce-42e4-b1d6-79e113e445f2",
+      "67ba603c-c168-4e59-9376-06d3a892c46f",
+      "4478a666-60d7-4df4-bf83-42fdc4bfd88a",
+      "0c237519-6f14-4a63-a167-cede1f5eed74",
+      "441bb0cb-40bf-4bd5-8dd2-16d58075719b"
+    ],
+    "openedAt": "2026-12-15T13:21:33.484Z"
+  },
+  {
+    "id": "581d47c9-b19a-488a-8bf9-d02d0030982c",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "28c19c2b-6c66-4f54-907e-43fa8f87c62f",
+      "f3380174-8bcc-4f26-ba84-1f35cc6489f0",
+      "90e1e09c-ac5d-495d-88c1-8177e19ac767",
+      "49fa4cae-3608-46da-9e4a-3b9bea61aa80",
+      "a35f3d86-42e4-404b-8788-aefd88b36a62"
+    ],
+    "openedAt": "2026-12-15T13:21:35.341Z"
+  },
+  {
+    "id": "74e3211a-3bf4-4cd0-b0ce-b620d37f4a2e",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "paidWith": "pack",
+    "cardIds": [
+      "7f0a8497-6387-401e-ad79-e88d7c09e35b",
+      "be2d8b1c-e568-4e55-bf48-cbdc99a5227e",
+      "d00d7801-d6e2-4f77-8956-f5101fde7e76",
+      "3f6b3794-0d81-45ee-926e-e1e9593137d4",
+      "f4e88bfc-8d28-4965-a88c-6e873359c926"
+    ],
+    "openedAt": "2026-12-15T13:21:36.966Z"
+  }
+]

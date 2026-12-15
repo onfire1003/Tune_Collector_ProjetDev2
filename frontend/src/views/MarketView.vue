@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import MusicCard from '../components/MusicCard.vue';
 import SellCardModal from '../components/SellCardModal.vue';
+import FilterSelect from '../components/FilterSelect.vue';
 import { fetchAuctions } from '../services/auctions.service.js';
 import { formatPrice, formatTimeLeft } from '../composables/useAuctionFormat.js';
 
@@ -15,7 +16,7 @@ const sellOpen = ref(false);
 
 const search = ref('');
 const type = ref(null); // null = tous
-const rarity = ref('');
+const rarity = ref('all');
 const sort = ref('ending');
 const showEnded = ref(true);
 
@@ -31,6 +32,17 @@ const RARITIES = [
   { value: 'platine', label: 'Platine' },
   { value: 'diamant', label: 'Diamant' },
 ];
+
+const rarityOptions = [{ value: 'all', label: 'Toutes' }, ...RARITIES];
+const sortOptions = [
+  { value: 'ending', label: 'Fin la plus proche' },
+  { value: 'priceAsc', label: 'Prix croissant' },
+  { value: 'priceDesc', label: 'Prix décroissant' },
+];
+
+// minuscules + sans accents, pour que "beyonce" trouve "Beyoncé"
+const normalize = (text) =>
+    String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 async function load() {
   try {
@@ -58,16 +70,18 @@ onUnmounted(() => clearInterval(timer));
 
 // recherche + filtres + tri, tout côté front
 const filtered = computed(() => {
-  const q = search.value.trim().toLowerCase();
+  // chaque mot tapé doit se retrouver dans le titre, l'artiste, l'album ou le vendeur
+  const words = normalize(search.value).split(/\s+/).filter(Boolean);
 
   const list = auctions.value.filter((auction) => {
     const card = auction.card ?? {};
     if (!showEnded.value && auction.ended) return false;
     if (type.value && card.type !== type.value) return false;
-    if (rarity.value && card.rarity !== rarity.value) return false;
-    if (!q) return true;
-    return [card.title, card.artist, card.album, auction.sellerName]
-      .some((text) => text?.toLowerCase().includes(q));
+    if (rarity.value !== 'all' && (card.rarity ?? 'commun') !== rarity.value) return false;
+    if (!words.length) return true;
+
+    const haystack = normalize([card.title, card.artist, card.album, auction.sellerName].filter(Boolean).join(' '));
+    return words.every((word) => haystack.includes(word));
   });
 
   const byPrice = (a, b) => a.currentPrice - b.currentPrice;
@@ -106,12 +120,12 @@ function onCreated(auction) {
           <input id="market-search" v-model="search" type="search" placeholder="Titre, album, artiste ou vendeur…" />
           <div class="type-filters" aria-label="Filtrer par type">
             <button
-              v-for="t in TYPES"
-              :key="t.value"
-              type="button"
-              class="type-filter"
-              :class="[`tf-${t.value}`, { active: type === t.value }]"
-              @click="type = type === t.value ? null : t.value"
+                v-for="t in TYPES"
+                :key="t.value"
+                type="button"
+                class="type-filter"
+                :class="[`tf-${t.value}`, { active: type === t.value }]"
+                @click="type = type === t.value ? null : t.value"
             >
               {{ t.label }}
             </button>
@@ -121,21 +135,8 @@ function onCreated(auction) {
       </div>
 
       <div class="filter-bar">
-        <label class="filter">
-          Rareté
-          <select v-model="rarity">
-            <option value="">Toutes</option>
-            <option v-for="r in RARITIES" :key="r.value" :value="r.value">{{ r.label }}</option>
-          </select>
-        </label>
-        <label class="filter">
-          Trier
-          <select v-model="sort">
-            <option value="ending">Fin la plus proche</option>
-            <option value="priceAsc">Prix croissant</option>
-            <option value="priceDesc">Prix décroissant</option>
-          </select>
-        </label>
+        <FilterSelect v-model="rarity" label="Rareté" :options="rarityOptions" />
+        <FilterSelect v-model="sort" label="Trier" :options="sortOptions" />
         <label class="filter check">
           <input v-model="showEnded" type="checkbox" />
           Terminées
@@ -150,12 +151,12 @@ function onCreated(auction) {
 
       <div v-else class="grid">
         <button
-          v-for="auction in filtered"
-          :key="auction.id"
-          type="button"
-          class="listing"
-          :class="{ ended: auction.ended }"
-          @click="open(auction)"
+            v-for="auction in filtered"
+            :key="auction.id"
+            type="button"
+            class="listing"
+            :class="{ ended: auction.ended }"
+            @click="open(auction)"
         >
           <span v-if="auction.ended" class="ended-badge">Terminée</span>
           <MusicCard :card="auction.card" />
@@ -220,15 +221,13 @@ button { border: 0; font: inherit; cursor: pointer; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 7px;
   background: var(--panel);
   color: var(--muted);
   font-size: .68rem;
 }
-.filter select { border: 0; background: transparent; color: var(--text); font: inherit; outline: none; cursor: pointer; }
-.filter select option { background: var(--panel); }
 .check { cursor: pointer; }
 .check input { accent-color: var(--accent); }
 .count { margin-left: auto; color: var(--muted); font-size: .72rem; }

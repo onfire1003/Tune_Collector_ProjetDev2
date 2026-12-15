@@ -41,11 +41,6 @@ export async function getByPlayerId(playerId) {
     return collections.filter(entry => entry.playerId === playerId);
 }
 
-/** Retourne toutes les instances de cartes, tous joueurs confondus (sert à compter les exemplaires). */
-export async function getAll() {
-    return readCollections();
-}
-
 /**
  * Ajoute une instance de carte à une collection.
  * Une instance est toujours ajoutée, même si le joueur possède déjà cette carte.
