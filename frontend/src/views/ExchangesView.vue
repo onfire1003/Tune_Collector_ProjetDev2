@@ -3,7 +3,8 @@ import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import ExchangeOffer from '../components/ExchangeOffer.vue';
 import ProposeExchangeModal from '../components/ProposeExchangeModal.vue';
-import { fetchMyExchanges } from '../services/exchanges.service.js';
+import { acceptExchange, declineExchange, fetchMyExchanges } from '../services/exchanges.service.js';
+import { refreshCredits } from '../composables/useCredits.js';
 
 const router = useRouter();
 
@@ -74,6 +75,29 @@ async function onCreated() {
   await loadExchanges(); // la nouvelle proposition apparaît dans la liste
 }
 
+// Réponse à une proposition reçue
+const busyId = ref('');
+const actionError = ref('');
+
+async function respond(id, action) {
+  busyId.value = id;
+  actionError.value = '';
+  try {
+    const res = await (action === 'accept' ? acceptExchange(id) : declineExchange(id));
+    if (res.status === 401) return goToLogin();
+    if (!res.ok) {
+      actionError.value = res.data?.error ?? 'Impossible de répondre à cette proposition.';
+    } else if (action === 'accept') {
+      await refreshCredits(); // le solde affiché dans l'en-tête a pu changer
+    }
+    await loadExchanges(); // statut à jour, même après un refus du serveur (échange annulé par exemple)
+  } catch {
+    actionError.value = 'Serveur injoignable, réessaie dans un instant.';
+  } finally {
+    busyId.value = '';
+  }
+}
+
 onMounted(loadExchanges);
 </script>
 
@@ -107,6 +131,8 @@ onMounted(loadExchanges);
       </div>
     </div>
 
+    <p v-if="actionError" class="state-message state-message--error" role="alert">{{ actionError }}</p>
+
     <p v-if="loading" class="state-message">Chargement des échanges…</p>
     <p v-else-if="error" class="state-message state-message--error" role="alert">{{ error }}</p>
     <p v-else-if="!exchanges.length" class="state-message">
@@ -118,7 +144,12 @@ onMounted(loadExchanges);
 
     <ul v-else class="list">
       <li v-for="exchange in visibleExchanges" :key="exchange.id">
-        <ExchangeOffer :exchange="exchange" />
+        <ExchangeOffer
+            :exchange="exchange"
+            :busy="busyId === exchange.id"
+            @accept="respond($event, 'accept')"
+            @decline="respond($event, 'decline')"
+        />
       </li>
     </ul>
 

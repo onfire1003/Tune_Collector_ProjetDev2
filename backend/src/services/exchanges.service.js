@@ -1,7 +1,10 @@
 import crypto from 'node:crypto';
 import * as exchangesRepository from '../repositories/exchanges.repository.js';
 import * as collectionsRepository from '../repositories/collections.repository.js';
-import { readUsers } from '../repositories/users.repository.js';
+import * as transactionsRepository from '../repositories/transactions.repository.js';
+import { readUsers, stageUsers } from '../repositories/users.repository.js';
+import { withLock } from '../utils/json-lock.js';
+import { commitTogether } from '../utils/json-store.js';
 
 const MAX_CARDS_PER_SIDE = 6;
 const MAX_MESSAGE_LENGTH = 200;
@@ -58,12 +61,15 @@ function parseCoins(value, label) {
     return amount;
 }
 
-/** Cherche chaque id dans les cartes du joueur ; refuse si l'une n'est pas à lui. */
+/** Cherche chaque id dans les cartes du joueur ; refuse si l'une n'est pas à lui ou si elle est bloquée (enchères). */
 function pickOwned(ids, ownedCards, message) {
     const byId = new Map(ownedCards.map(instance => [instance.id, instance]));
     return ids.map(id => {
         const instance = byId.get(id);
         if (!instance) throw exchangeError(message, 400, 'CARD_NOT_OWNED');
+        if (instance.locked) {
+            throw exchangeError('Cette carte est déjà en vente ou en échange.', 409, 'CARD_LOCKED');
+        }
         return instance;
     });
 }
@@ -147,7 +153,7 @@ export async function createExchange(proposerId, { receiverId, giveIds, receiveI
  *   - request : cartes que l'auteur demande au destinataire
  *   - offerCoins / requestCoins : pièces données par l'auteur / demandées au destinataire
  *   - request et requestCoins peuvent être vides : l'auteur fait alors un cadeau
- *   - status  : 'pending' | 'accepted' | 'declined'
+ *   - status  : 'pending' | 'accepted' | 'declined' | 'cancelled'
  */
 
 /** Vue du joueur connecté : il donne toujours ce qu'il a dans sa colonne "Tu donnes". */
@@ -196,4 +202,150 @@ export async function getPlayerExchanges(playerId) {
         pendingCount: exchanges.filter(exchange => exchange.state === 'pending_me' || exchange.state === 'pending_them').length,
         exchanges,
     };
+}
+/** Trouve un échange auquel le joueur participe (404 sinon, pour ne pas révéler les échanges des autres). */
+function findOwnExchange(exchanges, exchangeId, playerId) {
+    const exchange = exchanges.find(entry => entry.id === exchangeId);
+    if (!exchange || (exchange.proposerId !== playerId && exchange.receiverId !== playerId)) {
+        throw exchangeError('Échange introuvable.', 404, 'EXCHANGE_NOT_FOUND');
+    }
+    return exchange;
+}
+
+/** Seul le destinataire répond, et seulement à une proposition encore en attente. */
+function assertCanRespond(exchange, playerId) {
+    if (exchange.receiverId !== playerId) {
+        throw exchangeError('Seul le destinataire peut répondre à cette proposition.', 403, 'NOT_RECEIVER');
+    }
+    if (exchange.status !== 'pending') {
+        throw exchangeError('Cette proposition a déjà reçu une réponse.', 409, 'NOT_PENDING');
+    }
+}
+
+/**
+ * Refuse une proposition. Aucune collection ni aucun solde n'est lu ni modifié :
+ * seul le statut de l'échange change.
+ */
+export function declineExchange(playerId, exchangeId) {
+    return withLock(async () => {
+        const exchanges = await exchangesRepository.getAll();
+        const exchange = findOwnExchange(exchanges, exchangeId, playerId);
+        assertCanRespond(exchange, playerId);
+
+        exchange.status = 'declined';
+        exchange.respondedAt = new Date().toISOString();
+        await exchangesRepository.saveAll(exchanges);
+        return exchange;
+    });
+}
+
+/**
+ * Accepte une proposition. Tout est revérifié au moment de l'acceptation (les collections et les
+ * soldes ont pu changer depuis l'envoi), puis les cartes et les pièces changent de main.
+ * Tout se passe dans un seul verrou (comme pour les enchères) : le verrou ne peut pas être imbriqué.
+ */
+export function acceptExchange(playerId, exchangeId) {
+    return withLock(async () => {
+        const exchanges = await exchangesRepository.getAll();
+        const exchange = findOwnExchange(exchanges, exchangeId, playerId);
+        assertCanRespond(exchange, playerId);
+
+        const [collections, users, transactions] = await Promise.all([
+            collectionsRepository.getAll(),
+            readUsers(),
+            transactionsRepository.getAll()
+        ]);
+
+        // 1. Les cartes appartiennent-elles encore à leur propriétaire ?
+        const byId = new Map(collections.map(instance => [instance.id, instance]));
+        const belongsTo = (card, ownerId) => byId.get(card.id)?.playerId === ownerId;
+        const unavailable =
+            exchange.offer.some(card => !belongsTo(card, exchange.proposerId)) ||
+            exchange.request.some(card => !belongsTo(card, exchange.receiverId));
+
+        if (unavailable) {
+            // L'échange ne pourra plus jamais aboutir : on le ferme pour qu'il ne reste pas en attente.
+            exchange.status = 'cancelled';
+            exchange.respondedAt = new Date().toISOString();
+            exchange.cancelReason = 'CARD_NOT_AVAILABLE';
+            await exchangesRepository.saveAll(exchanges);
+            throw exchangeError("Une des cartes n'appartient plus à son propriétaire : l'échange est annulé.", 409, 'CARD_NOT_AVAILABLE');
+        }
+
+        // 2. Une carte bloquée (aux enchères) ne peut pas bouger. Elle sera peut-être libérée plus tard :
+        //    l'échange reste en attente.
+        const involved = [...exchange.offer, ...exchange.request];
+        if (involved.some(card => byId.get(card.id).locked)) {
+            throw exchangeError('Une des cartes est en vente aux enchères : réessaie quand elle sera libre.', 409, 'CARD_LOCKED');
+        }
+
+        // 3. Les soldes couvrent-ils encore les pièces échangées ? (l'échange reste en attente sinon)
+        const proposer = users.find(user => user.id === exchange.proposerId);
+        const receiver = users.find(user => user.id === exchange.receiverId);
+        if (!proposer || !receiver) {
+            throw exchangeError('Joueur introuvable.', 404, 'PLAYER_NOT_FOUND');
+        }
+
+        const offerCoins = exchange.offerCoins ?? 0;
+        const requestCoins = exchange.requestCoins ?? 0;
+        if (!Number.isSafeInteger(proposer.credits) || proposer.credits < offerCoins) {
+            throw exchangeError("L'autre joueur n'a plus assez de pièces.", 409, 'INSUFFICIENT_CREDITS');
+        }
+        if (!Number.isSafeInteger(receiver.credits) || receiver.credits < requestCoins) {
+            throw exchangeError("Tu n'as pas assez de pièces.", 409, 'INSUFFICIENT_CREDITS');
+        }
+
+        // 4. Les cartes changent de propriétaire
+        const now = new Date().toISOString();
+        for (const card of exchange.offer) {
+            const instance = byId.get(card.id);
+            instance.playerId = exchange.receiverId;
+            instance.acquiredAt = now;
+        }
+        for (const card of exchange.request) {
+            const instance = byId.get(card.id);
+            instance.playerId = exchange.proposerId;
+            instance.acquiredAt = now;
+        }
+
+        // 5. Les pièces changent de main
+        proposer.credits = proposer.credits - offerCoins + requestCoins;
+        receiver.credits = receiver.credits - requestCoins + offerCoins;
+
+        // 6. Historique, statut, et les autres propositions qui utilisaient ces cartes deviennent caduques
+        const movedIds = new Set(involved.map(card => card.id));
+        transactions.push({
+            id: crypto.randomUUID(),
+            type: 'exchange',
+            exchangeId: exchange.id,
+            proposerId: exchange.proposerId,
+            receiverId: exchange.receiverId,
+            offer: exchange.offer.map(card => card.card),
+            request: exchange.request.map(card => card.card),
+            offerCoins,
+            requestCoins,
+            createdAt: now
+        });
+
+        exchange.status = 'accepted';
+        exchange.respondedAt = now;
+        for (const other of exchanges) {
+            if (other.id !== exchange.id && other.status === 'pending' &&
+                [...other.offer, ...other.request].some(card => movedIds.has(card.id))) {
+                other.status = 'cancelled';
+                other.respondedAt = now;
+                other.cancelReason = 'CARD_NOT_AVAILABLE';
+            }
+        }
+
+        // Les 4 fichiers sont préparés puis remplacés d'un coup (voir utils/json-store.js) :
+        // si la préparation échoue, rien n'est modifié.
+        await commitTogether([
+            collectionsRepository.stageAll(collections),
+            stageUsers(users),
+            transactionsRepository.stageAll(transactions),
+            exchangesRepository.stageAll(exchanges),
+        ]);
+        return exchange;
+    });
 }

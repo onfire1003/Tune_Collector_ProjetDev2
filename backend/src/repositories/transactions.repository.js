@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { stageJson } from '../utils/json-store.js';
 
 const FILE = new URL('../../data/transactions.json', import.meta.url);
 
@@ -28,3 +29,6 @@ export async function getAll() {
 export async function saveAll(transactions) {
     await fs.writeFile(FILE, JSON.stringify(transactions, null, 2), 'utf8');
 }
+
+// prépare l'écriture sans remplacer le fichier (voir utils/json-store.js)
+export const stageAll = (transactions) => stageJson(FILE, transactions);

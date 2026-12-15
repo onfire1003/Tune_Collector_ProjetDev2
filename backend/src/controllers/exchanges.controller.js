@@ -37,3 +37,21 @@ export async function createExchange(req, res, next) {
         next(error);
     }
 }
+
+/** Accepte une proposition reçue par le joueur connecté. */
+export async function acceptExchange(req, res, next) {
+    try {
+        res.status(200).json(await exchangesService.acceptExchange(req.user.id, req.params.id));
+    } catch (error) {
+        next(error);
+    }
+}
+
+/** Refuse une proposition reçue par le joueur connecté. */
+export async function declineExchange(req, res, next) {
+    try {
+        res.status(200).json(await exchangesService.declineExchange(req.user.id, req.params.id));
+    } catch (error) {
+        next(error);
+    }
+}
