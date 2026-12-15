@@ -54,6 +54,12 @@ HOST=0.0.0.0
 TOKEN_SECRET=remplacer-par-une-cle-longue-et-aleatoire
 ```
 
+`TOKEN_SECRET` est obligatoire : sans lui le backend refuse de démarrer. Pour générer une valeur :
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
 Le fichier `.env` est personnel à chaque développeur et ne doit jamais être envoyé sur GitHub.
 
 ## Démarrer le backend
@@ -64,7 +70,7 @@ Depuis le dossier `backend` :
 npm run dev
 ```
 
-Le script `dev` doit démarrer le fichier `src/server.js`. Une fois lancé, le backend doit être accessible sur `http://localhost:3000`.
+Le script `dev` démarre `src/server.js` avec nodemon. `backend/nodemon.json` limite la surveillance à `src/` et ignore `data/`, pour que l'écriture des fichiers JSON ne redémarre pas le serveur. Une fois lancé, le backend doit être accessible sur `http://localhost:3000`.
 
 ## Installer et démarrer le frontend
 
