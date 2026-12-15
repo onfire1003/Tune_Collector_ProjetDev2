@@ -226,5 +226,955 @@
       "updatedAt": "2026-12-15T10:08:36.368Z"
     },
     "acquiredAt": "2026-12-15T10:30:39.062Z"
+  },
+  {
+    "id": "54d9e404-697b-405a-9acf-248c2c49cfb8",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 75835412,
+      "type": "album",
+      "title": "Future & Juice WRLD Present... WRLD ON DRUGS",
+      "artist": "Future",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/ad976b452093de3c67373d47216cf268/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2018-10-19",
+      "deezerUrl": "https://www.deezer.com/album/75835412",
+      "popularity": 73323,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:20:55.806Z"
+    },
+    "acquiredAt": "2026-12-15T13:20:56.005Z"
+  },
+  {
+    "id": "9ad70197-2556-4742-a512-cdf4d926b611",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 2705761342,
+      "type": "track",
+      "title": "Ice Spice",
+      "artist": "Lyno Nine8",
+      "album": "Dreamchaser",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/15f89fd3ef9f8576177cb9f8c8930ab0/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2024-03-29",
+      "deezerUrl": "https://www.deezer.com/track/2705761342",
+      "popularity": 168978,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:20:55.848Z"
+    },
+    "acquiredAt": "2026-12-15T13:20:56.005Z"
+  },
+  {
+    "id": "7e0eb56b-b440-4604-b04a-61f87497b597",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 697666431,
+      "type": "album",
+      "title": "GBP",
+      "artist": "Central Cee",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/77dfa6061d1d39afee531ef6e277f945/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2025-01-16",
+      "deezerUrl": "https://www.deezer.com/album/697666431",
+      "popularity": 1946,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:20:56.002Z"
+    },
+    "acquiredAt": "2026-12-15T13:20:56.005Z"
+  },
+  {
+    "id": "3162c3e4-bd2f-4db0-b79d-03fdade14e22",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 144572210,
+      "type": "track",
+      "title": "Passionfruit",
+      "artist": "Drake",
+      "album": "More Life",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/8f0187ad83cdd1f47f1c55420f9df227/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2017-03-18",
+      "deezerUrl": "https://www.deezer.com/track/144572210",
+      "popularity": 843145,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:20:55.910Z"
+    },
+    "acquiredAt": "2026-12-15T13:20:56.005Z"
+  },
+  {
+    "id": "4dfa053b-d94e-4a91-a139-821d3d619c9e",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 7101343,
+      "type": "artist",
+      "title": "Lil Uzi Vert",
+      "artist": "Lil Uzi Vert",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/aee2db9a69abb62ae05b644d0ea68055/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/7101343",
+      "popularity": 1260482,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:20:55.842Z"
+    },
+    "acquiredAt": "2026-12-15T13:20:56.005Z"
+  },
+  {
+    "id": "a7256cfc-e600-4f69-824e-cf9af04b2465",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 14456487,
+      "type": "artist",
+      "title": "Juice Wrld",
+      "artist": "Juice Wrld",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/2ecf2968fbbc8eb042b241b8e60e5d7e/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/14456487",
+      "popularity": 2520691,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:04.204Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:04.209Z"
+  },
+  {
+    "id": "b71104de-8beb-4162-9473-7a7b8ad0836f",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 479968932,
+      "type": "track",
+      "title": "A$AP Forever (feat. Moby)",
+      "artist": "A$AP Rocky",
+      "album": "A$AP Forever (feat. Moby)",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/8436a678ca57e673088c827719225882/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2018-04-05",
+      "deezerUrl": "https://www.deezer.com/track/479968932",
+      "popularity": 648070,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:04.075Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:04.209Z"
+  },
+  {
+    "id": "454bdc2d-4916-4f59-b482-9d29b4082ce3",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 706956502,
+      "type": "track",
+      "title": "Under The Sun",
+      "artist": "Dreamville",
+      "album": "Revenge Of The Dreamers III",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/d12f731518138e4b024ae025a84f6d78/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-07-05",
+      "deezerUrl": "https://www.deezer.com/track/706956502",
+      "popularity": 533324,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:04.112Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:04.209Z"
+  },
+  {
+    "id": "696285e0-6fce-4a66-b9be-0f9e7b6e1382",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 186080222,
+      "type": "album",
+      "title": "Pink Friday (Complete Edition)",
+      "artist": "Nicki Minaj",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/93c7ca2b54d614843dfe7658106eed69/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2020-11-20",
+      "deezerUrl": "https://www.deezer.com/album/186080222",
+      "popularity": 12064,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:04.102Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:04.209Z"
+  },
+  {
+    "id": "9b7ec06b-e4c3-4c1c-9d6c-250f7aefe435",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 815972801,
+      "type": "album",
+      "title": "War",
+      "artist": "Pop Smoke",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/494052d4543997a0af6929ab1c5ab038/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-10-04",
+      "deezerUrl": "https://www.deezer.com/album/815972801",
+      "popularity": 200,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:04.080Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:04.209Z"
+  },
+  {
+    "id": "5ea90f83-1aab-48bb-bb04-167022f50fc2",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 10002824,
+      "type": "artist",
+      "title": "Playboi Carti",
+      "artist": "Playboi Carti",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/b90097972a60d9d8598a79a786be1a3a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/10002824",
+      "popularity": 854344,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:12.042Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:12.280Z"
+  },
+  {
+    "id": "5a408088-e85c-4f0f-bd35-e795e258d330",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 638510312,
+      "type": "track",
+      "title": "Suge",
+      "artist": "DaBaby",
+      "album": "Baby On Baby",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/5b3a845f19a5e2eac57194a3d034acd6/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-03-01",
+      "deezerUrl": "https://www.deezer.com/track/638510312",
+      "popularity": 532164,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:11.902Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:12.280Z"
+  },
+  {
+    "id": "78285fd2-204e-4353-a551-09184636f9c6",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 1167179162,
+      "type": "album",
+      "title": "4 Your Eyez Only (10th Anniversary Edition)",
+      "artist": "J. Cole",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/35467e0c7a4d40e7cf9e699fe91abf6d/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2026-12-11",
+      "deezerUrl": "https://www.deezer.com/album/1167179162",
+      "popularity": 475,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:11.994Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:12.280Z"
+  },
+  {
+    "id": "92cd0a77-7ee4-455f-bac9-4e5e6cdfcfde",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 66,
+      "type": "artist",
+      "title": "50 Cent",
+      "artist": "50 Cent",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/58da3cca2d598e43c7a7823cf75277e5/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/66",
+      "popularity": 7903952,
+      "rarity": "platine",
+      "updatedAt": "2026-12-15T13:21:12.277Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:12.280Z"
+  },
+  {
+    "id": "e77063fc-ddaa-419e-bc34-6ad41d93b2de",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 7260670,
+      "type": "artist",
+      "title": "Kodak Black",
+      "artist": "Kodak Black",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/ea8a331290d65200aaf09a7748975079/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/7260670",
+      "popularity": 680545,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:11.991Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:12.280Z"
+  },
+  {
+    "id": "4fb026ff-7e93-4314-8327-246e83c10bdb",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 1398464922,
+      "type": "track",
+      "title": "RAPSTAR",
+      "artist": "Polo G",
+      "album": "Hall of Fame",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/d54d4b0e4ba0552c1999fa47cf23dbd6/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2021-06-11",
+      "deezerUrl": "https://www.deezer.com/track/1398464922",
+      "popularity": 592986,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:15.930Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:16.165Z"
+  },
+  {
+    "id": "7d25d681-4c1f-408d-bdf9-4777922c6695",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 48519142,
+      "type": "album",
+      "title": "Young Martha",
+      "artist": "Young Thug",
+      "album": null,
+      "recordType": "ep",
+      "image": "https://cdn-images.dzcdn.net/images/cover/2348514f1843a01a78f4a7bf90eee535/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2017-09-22",
+      "deezerUrl": "https://www.deezer.com/album/48519142",
+      "popularity": 14861,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:15.963Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:16.165Z"
+  },
+  {
+    "id": "e06a0030-f1c6-4627-970f-5ff6b18a0992",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3977201,
+      "type": "artist",
+      "title": "Lil Durk",
+      "artist": "Lil Durk",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/a444b8a46557331b3bc96e49f1aa3d8f/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/3977201",
+      "popularity": 645092,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:16.161Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:16.165Z"
+  },
+  {
+    "id": "9d535f9d-af95-43cd-9282-137d89fb8d39",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 246791,
+      "type": "artist",
+      "title": "Drake",
+      "artist": "Drake",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/eb0ed5b21d1ea5af021fc074ded0e91f/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/246791",
+      "popularity": 24169561,
+      "rarity": "diamant",
+      "updatedAt": "2026-12-15T13:21:15.982Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:16.165Z"
+  },
+  {
+    "id": "852384fb-3351-4358-ab3e-85e91f78c63d",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3025696041,
+      "type": "track",
+      "title": "Heartbeat",
+      "artist": "Childish Gambino",
+      "album": "Camp",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/206697ef5a060454db2e107360543189/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-02-01",
+      "deezerUrl": "https://www.deezer.com/track/3025696041",
+      "popularity": 690168,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:15.966Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:16.165Z"
+  },
+  {
+    "id": "aa1b5ab3-e8d8-44fe-84b3-2ed795a0cdc7",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 8409650,
+      "type": "artist",
+      "title": "JID",
+      "artist": "JID",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/beda34bc7e3dc93afb1d1fa38f42dbd7/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/8409650",
+      "popularity": 186130,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:17.819Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:17.919Z"
+  },
+  {
+    "id": "43dbcd2c-7352-4213-a52c-b8b5573be08f",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 50933512,
+      "type": "album",
+      "title": "The Way Life Goes (feat. Nicki Minaj & Oh Wonder) (Remix)",
+      "artist": "Lil Uzi Vert",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/401fa174c95f322ac55d01c7e6287681/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2017-11-03",
+      "deezerUrl": "https://www.deezer.com/album/50933512",
+      "popularity": 10329,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:17.757Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:17.919Z"
+  },
+  {
+    "id": "c4b85f0e-1cc5-4022-a5e3-d520f38d416d",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 2267766057,
+      "type": "track",
+      "title": "All My Life (feat. J. Cole)",
+      "artist": "Lil Durk",
+      "album": "All My Life (feat. J. Cole)",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/234da7eca80dce45c8b72b0dd54d5fca/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2023-05-12",
+      "deezerUrl": "https://www.deezer.com/track/2267766057",
+      "popularity": 705765,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:17.872Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:17.919Z"
+  },
+  {
+    "id": "5959caa1-fcdf-433e-a001-cc5c6a687047",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3629966032,
+      "type": "track",
+      "title": "The Thrill",
+      "artist": "Wiz Khalifa",
+      "album": "The Thrill",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/93cd5c98fe2d3d5f18d9b7c70d22bd47/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2020-11-11",
+      "deezerUrl": "https://www.deezer.com/track/3629966032",
+      "popularity": 768594,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:17.850Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:17.919Z"
+  },
+  {
+    "id": "ec893435-96ff-4492-9df1-790146647d88",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 989272662,
+      "type": "track",
+      "title": "Be the Same",
+      "artist": "Swagg B",
+      "album": "Trap Legend Records, Vol.1",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/58b9bb00855b4a4f28979775b59aae46/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2020-06-03",
+      "deezerUrl": "https://www.deezer.com/track/989272662",
+      "popularity": 38763,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:17.915Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:17.919Z"
+  },
+  {
+    "id": "498fd1e8-cc93-4e1f-96c3-6af6ac90ed38",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 6853403,
+      "type": "artist",
+      "title": "21 Savage",
+      "artist": "21 Savage",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/76b4cd56c7e94e8d2bdc3e2157e1080f/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/6853403",
+      "popularity": 1545500,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:18.909Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:19.093Z"
+  },
+  {
+    "id": "173682a9-791e-46b8-9206-49e12f5d8eb8",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 49818632,
+      "type": "artist",
+      "title": "POLO G",
+      "artist": "POLO G",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/9faf91af495202aeab93e2d91b975851/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/49818632",
+      "popularity": 759476,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:19.089Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:19.093Z"
+  },
+  {
+    "id": "d844301c-eb55-45c9-ad59-fe59b9a6e31e",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 437278267,
+      "type": "album",
+      "title": "All My Life (feat. J. Cole)",
+      "artist": "Lil Durk",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/234da7eca80dce45c8b72b0dd54d5fca/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2023-05-12",
+      "deezerUrl": "https://www.deezer.com/album/437278267",
+      "popularity": 9833,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:18.966Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:19.093Z"
+  },
+  {
+    "id": "ea7e5dd2-cc13-4a25-b9bf-180bd82599a7",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 7740829,
+      "type": "album",
+      "title": "Stillmatic",
+      "artist": "Nas",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/b9ed773b84b829f75470b4c260c95de4/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2001-12-18",
+      "deezerUrl": "https://www.deezer.com/album/7740829",
+      "popularity": 30071,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:18.946Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:19.093Z"
+  },
+  {
+    "id": "2f16ad90-63ff-4596-ad0e-39d38bbf916c",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 7160431,
+      "type": "album",
+      "title": "Futur 2.0 (Deluxe)",
+      "artist": "Booba",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/cbad4bbefc56327b0f07633859d3006f/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2013-11-25",
+      "deezerUrl": "https://www.deezer.com/album/7160431",
+      "popularity": 248277,
+      "rarity": "platine",
+      "updatedAt": "2026-12-15T13:21:18.935Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:19.093Z"
+  },
+  {
+    "id": "631211ea-2db7-4a0a-9802-487f327acc1d",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 2780753191,
+      "type": "track",
+      "title": "I Had Some Help",
+      "artist": "Post Malone",
+      "album": "I Had Some Help",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/b9c8cc4fd597a9bc516445e6573501cf/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2024-05-10",
+      "deezerUrl": "https://www.deezer.com/track/2780753191",
+      "popularity": 750941,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:31.891Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:31.935Z"
+  },
+  {
+    "id": "2cae772d-5687-47db-a85d-87d1db33113b",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 456011702,
+      "type": "track",
+      "title": "Pray For Me",
+      "artist": "The Weeknd",
+      "album": "Pray For Me",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/13869a0eae29bc107b9bf5f545c14095/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2018-02-02",
+      "deezerUrl": "https://www.deezer.com/track/456011702",
+      "popularity": 870201,
+      "rarity": "platine",
+      "updatedAt": "2026-12-15T13:21:31.893Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:31.935Z"
+  },
+  {
+    "id": "bf226fc3-b4a9-4daa-aa85-2e4c207cfd26",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 122817072,
+      "type": "album",
+      "title": "Futsal Shuffle 2020",
+      "artist": "Lil Uzi Vert",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/c5d0127e460baf750a174f06b4ed32fb/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-12-12",
+      "deezerUrl": "https://www.deezer.com/album/122817072",
+      "popularity": 7428,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:31.905Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:31.935Z"
+  },
+  {
+    "id": "54a1af48-ea44-4765-8fa5-15319e864948",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 13594287,
+      "type": "artist",
+      "title": "Roddy Ricch",
+      "artist": "Roddy Ricch",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/c57bd89d86ac6242777632c1f41d9461/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/13594287",
+      "popularity": 799645,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:31.930Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:31.935Z"
+  },
+  {
+    "id": "b320ab58-b630-4648-9ac3-5acdef0948b2",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 329948547,
+      "type": "album",
+      "title": "7220 (Deluxe)",
+      "artist": "Lil Durk",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/2fd25712fa8362f7b3e0b87942a1c659/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2022-06-24",
+      "deezerUrl": "https://www.deezer.com/album/329948547",
+      "popularity": 7338,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:31.932Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:31.935Z"
+  },
+  {
+    "id": "3cb60564-a7ce-42e4-b1d6-79e113e445f2",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 103483342,
+      "type": "album",
+      "title": "Leave Em Alone",
+      "artist": "Quality Control",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/903f125745550559e134066d41e5734f/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-07-18",
+      "deezerUrl": "https://www.deezer.com/album/103483342",
+      "popularity": 1056,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:33.404Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:33.484Z"
+  },
+  {
+    "id": "67ba603c-c168-4e59-9376-06d3a892c46f",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 481998595,
+      "type": "album",
+      "title": "NBA YoungBoy (stay strong)",
+      "artist": "TaeSkino",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/749e64d3d9a66bddc30c09dfa1af3f8f/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2023-08-29",
+      "deezerUrl": "https://www.deezer.com/album/481998595",
+      "popularity": 79,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:33.481Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:33.484Z"
+  },
+  {
+    "id": "4478a666-60d7-4df4-bf83-42fdc4bfd88a",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 230,
+      "type": "artist",
+      "title": "Kanye West",
+      "artist": "Kanye West",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/bb76c2ee3b068726ab4c37b0aabdb57a/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/230",
+      "popularity": 4576895,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:21:33.406Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:33.484Z"
+  },
+  {
+    "id": "0c237519-6f14-4a63-a167-cede1f5eed74",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 44947721,
+      "type": "album",
+      "title": "Perfect Timing",
+      "artist": "NAV",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/c2b11d2c3a6f16e31148d1a4a66dd0fb/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2017-08-04",
+      "deezerUrl": "https://www.deezer.com/album/44947721",
+      "popularity": 28511,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:33.445Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:33.484Z"
+  },
+  {
+    "id": "441bb0cb-40bf-4bd5-8dd2-16d58075719b",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 7543848,
+      "type": "artist",
+      "title": "Post Malone",
+      "artist": "Post Malone",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/a5a8cca44e7eab2db7d44e039bed2574/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/7543848",
+      "popularity": 4236629,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:21:33.437Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:33.484Z"
+  },
+  {
+    "id": "28c19c2b-6c66-4f54-907e-43fa8f87c62f",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 102427652,
+      "type": "album",
+      "title": "Revenge Of The Dreamers III",
+      "artist": "Dreamville",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/d12f731518138e4b024ae025a84f6d78/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-07-05",
+      "deezerUrl": "https://www.deezer.com/album/102427652",
+      "popularity": 40666,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:21:34.981Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:35.341Z"
+  },
+  {
+    "id": "f3380174-8bcc-4f26-ba84-1f35cc6489f0",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 11990996,
+      "type": "album",
+      "title": "Too Rich For The Bitch",
+      "artist": "50 Cent",
+      "album": null,
+      "recordType": "single",
+      "image": "https://cdn-images.dzcdn.net/images/cover/b26a48ceab338b17a21a5f4ad1381704/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2015-12-18",
+      "deezerUrl": "https://www.deezer.com/album/11990996",
+      "popularity": 11599,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:35.001Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:35.341Z"
+  },
+  {
+    "id": "90e1e09c-ac5d-495d-88c1-8177e19ac767",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 1309,
+      "type": "artist",
+      "title": "JAY Z",
+      "artist": "JAY Z",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/a59aabd18e84d732ce3b9f6f5c4e5f50/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/1309",
+      "popularity": 3589923,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:21:35.337Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:35.341Z"
+  },
+  {
+    "id": "49fa4cae-3608-46da-9e4a-3b9bea61aa80",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 650697631,
+      "type": "album",
+      "title": "Camp",
+      "artist": "Childish Gambino",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/ca5edd8386863d0465b8586ccfe573ee/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2011-11-15",
+      "deezerUrl": "https://www.deezer.com/album/650697631",
+      "popularity": 292,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:35.152Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:35.341Z"
+  },
+  {
+    "id": "a35f3d86-42e4-404b-8788-aefd88b36a62",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 4495513,
+      "type": "artist",
+      "title": "Travis Scott",
+      "artist": "Travis Scott",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/8d8316146026d7e6ce377e314536df62/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/4495513",
+      "popularity": 3176967,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:34.924Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:35.341Z"
+  },
+  {
+    "id": "7f0a8497-6387-401e-ad79-e88d7c09e35b",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 8910319,
+      "type": "album",
+      "title": "The Blueprint (Explicit Version)",
+      "artist": "JAŸ-Z",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/27a4b0d7294fb555d1d23d666f8fb8fe/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2016-10-07",
+      "deezerUrl": "https://www.deezer.com/album/8910319",
+      "popularity": 20973,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:36.955Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:36.966Z"
+  },
+  {
+    "id": "be2d8b1c-e568-4e55-bf48-cbdc99a5227e",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 791483241,
+      "type": "album",
+      "title": "DON'T TAP THE GLASS",
+      "artist": "Tyler, The Creator",
+      "album": null,
+      "recordType": "album",
+      "image": "https://cdn-images.dzcdn.net/images/cover/d79052872c09468fd80bd288928962c9/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2025-07-21",
+      "deezerUrl": "https://www.deezer.com/album/791483241",
+      "popularity": 38129,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:21:36.962Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:36.966Z"
+  },
+  {
+    "id": "d00d7801-d6e2-4f77-8956-f5101fde7e76",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 1309,
+      "type": "artist",
+      "title": "JAY Z",
+      "artist": "JAY Z",
+      "album": null,
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/artist/a59aabd18e84d732ce3b9f6f5c4e5f50/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": null,
+      "deezerUrl": "https://www.deezer.com/artist/1309",
+      "popularity": 3589923,
+      "rarity": "or",
+      "updatedAt": "2026-12-15T13:21:35.337Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:36.966Z"
+  },
+  {
+    "id": "3f6b3794-0d81-45ee-926e-e1e9593137d4",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 3025696031,
+      "type": "track",
+      "title": "Letter Home",
+      "artist": "Childish Gambino",
+      "album": "Camp",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/206697ef5a060454db2e107360543189/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2019-02-01",
+      "deezerUrl": "https://www.deezer.com/track/3025696031",
+      "popularity": 720200,
+      "rarity": "rare",
+      "updatedAt": "2026-12-15T13:21:36.783Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:36.966Z"
+  },
+  {
+    "id": "f4e88bfc-8d28-4965-a88c-6e873359c926",
+    "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "card": {
+      "deezerId": 1592383471,
+      "type": "track",
+      "title": "Heart & Soul",
+      "artist": "YoungBoy Never Broke Again",
+      "album": "From The Bayou",
+      "recordType": null,
+      "image": "https://cdn-images.dzcdn.net/images/cover/a3658b75a08519a6e3609ebdbbe56170/1000x1000-000000-80-0-0.jpg",
+      "releaseDate": "2021-12-09",
+      "deezerUrl": "https://www.deezer.com/track/1592383471",
+      "popularity": 118463,
+      "rarity": "commun",
+      "updatedAt": "2026-12-15T13:21:36.857Z"
+    },
+    "acquiredAt": "2026-12-15T13:21:36.966Z"
   }
 ]
