@@ -1,1 +1,142 @@
-[]
+[
+  {
+    "id": "96b86de5-77a8-4e64-b478-9c62a6e67b68",
+    "proposerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "receiverId": "b320494e-36b3-4130-8588-78872ffe534b",
+    "status": "pending",
+    "message": "",
+    "createdAt": "2026-12-15T14:09:41.912Z",
+    "offer": [
+      {
+        "id": "32d997cb-0961-44d7-8093-8b56827e24c3",
+        "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+        "card": {
+          "deezerId": 3135556,
+          "type": "track",
+          "title": "Harder, Better, Faster, Stronger",
+          "artist": "Daft Punk",
+          "album": "Discovery",
+          "recordType": null,
+          "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+          "releaseDate": "2001-03-12",
+          "deezerUrl": "https://www.deezer.com/track/3135556",
+          "popularity": 810329,
+          "rarity": "or",
+          "updatedAt": "2026-12-15T10:08:36.368Z"
+        },
+        "acquiredAt": "2026-12-15T10:22:06.497Z"
+      },
+      {
+        "id": "8f5b993e-8e43-4c1e-aeb1-c8bc6ae64da3",
+        "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+        "card": {
+          "deezerId": 3135556,
+          "type": "track",
+          "title": "Harder, Better, Faster, Stronger",
+          "artist": "Daft Punk",
+          "album": "Discovery",
+          "recordType": null,
+          "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+          "releaseDate": "2001-03-12",
+          "deezerUrl": "https://www.deezer.com/track/3135556",
+          "popularity": 810329,
+          "rarity": "or",
+          "updatedAt": "2026-12-15T10:08:36.368Z"
+        },
+        "acquiredAt": "2026-12-15T10:30:39.062Z"
+      }
+    ],
+    "request": [],
+    "offerCoins": 0,
+    "requestCoins": 0
+  },
+  {
+    "id": "540adaac-806a-4c98-b242-b4442bd0526d",
+    "proposerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "receiverId": "b320494e-36b3-4130-8588-78872ffe534b",
+    "status": "pending",
+    "message": "",
+    "createdAt": "2026-12-15T14:10:12.598Z",
+    "offer": [
+      {
+        "id": "05c3c018-2150-445d-8fa1-415b0f3e29b7",
+        "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+        "card": {
+          "deezerId": 3135556,
+          "type": "track",
+          "title": "Harder, Better, Faster, Stronger",
+          "artist": "Daft Punk",
+          "album": "Discovery",
+          "recordType": null,
+          "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+          "releaseDate": "2001-03-12",
+          "deezerUrl": "https://www.deezer.com/track/3135556",
+          "popularity": 810329,
+          "rarity": "or",
+          "updatedAt": "2026-12-15T10:08:36.368Z"
+        },
+        "acquiredAt": "2026-12-15T10:30:37.310Z"
+      },
+      {
+        "id": "30b66f90-72ca-4aa8-80b7-a97a1f609494",
+        "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+        "card": {
+          "deezerId": 3135556,
+          "type": "track",
+          "title": "Harder, Better, Faster, Stronger",
+          "artist": "Daft Punk",
+          "album": "Discovery",
+          "recordType": null,
+          "image": "https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c45224f8a/1000x1000-000000-80-0-0.jpg",
+          "releaseDate": "2001-03-12",
+          "deezerUrl": "https://www.deezer.com/track/3135556",
+          "popularity": 810329,
+          "rarity": "or",
+          "updatedAt": "2026-12-15T10:08:36.368Z"
+        },
+        "acquiredAt": "2026-12-15T10:30:38.261Z"
+      },
+      {
+        "id": "9ad70197-2556-4742-a512-cdf4d926b611",
+        "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+        "card": {
+          "deezerId": 2705761342,
+          "type": "track",
+          "title": "Ice Spice",
+          "artist": "Lyno Nine8",
+          "album": "Dreamchaser",
+          "recordType": null,
+          "image": "https://cdn-images.dzcdn.net/images/cover/15f89fd3ef9f8576177cb9f8c8930ab0/1000x1000-000000-80-0-0.jpg",
+          "releaseDate": "2024-03-29",
+          "deezerUrl": "https://www.deezer.com/track/2705761342",
+          "popularity": 168978,
+          "rarity": "commun",
+          "updatedAt": "2026-12-15T13:20:55.848Z"
+        },
+        "acquiredAt": "2026-12-15T13:20:56.005Z"
+      },
+      {
+        "id": "54d9e404-697b-405a-9acf-248c2c49cfb8",
+        "playerId": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+        "card": {
+          "deezerId": 75835412,
+          "type": "album",
+          "title": "Future & Juice WRLD Present... WRLD ON DRUGS",
+          "artist": "Future",
+          "album": null,
+          "recordType": "album",
+          "image": "https://cdn-images.dzcdn.net/images/cover/ad976b452093de3c67373d47216cf268/1000x1000-000000-80-0-0.jpg",
+          "releaseDate": "2018-10-19",
+          "deezerUrl": "https://www.deezer.com/album/75835412",
+          "popularity": 73323,
+          "rarity": "or",
+          "updatedAt": "2026-12-15T13:20:55.806Z"
+        },
+        "acquiredAt": "2026-12-15T13:20:56.005Z"
+      }
+    ],
+    "request": [],
+    "offerCoins": 0,
+    "requestCoins": 0
+  }
+]

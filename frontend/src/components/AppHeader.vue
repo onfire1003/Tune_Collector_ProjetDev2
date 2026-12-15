@@ -21,6 +21,8 @@ async function onLogout() {
     <nav>
       <RouterLink to="/" exact-active-class="active">Accueil</RouterLink>
       <RouterLink to="/collection" exact-active-class="active">Ma collection</RouterLink>
+      <a href="#">Marché</a>
+      <RouterLink to="/echanges" exact-active-class="active">Échanges</RouterLink>
       <RouterLink to="/marche" active-class="active">Marché</RouterLink>
       <a href="#">Échanges</a>
       <a href="#">Joueurs</a>

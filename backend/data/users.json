@@ -53,4 +53,14 @@
     "lastPackAt": "2026-12-15T13:21:36.966Z",
     "createdAt": "2026-12-15T10:12:09.446Z"
   }
+,
+  {
+    "id": "2a43ac05-3d4d-4e0a-b9b6-519429f21698",
+    "username": "onfire1003",
+    "passwordHash": "scrypt$ov8BpHLf7dYVdPZFqUm8Yg==$PrtpVCOzsiKNL7WP3ztmPiIqJp7N/iTphjrQdKGBZSF6ki6m0ObH8qUvXE5Bcmy8qCQpRJTKurcXWFyaKgJpBg==",
+    "credits": 0,
+    "packs": 0,
+    "lastPackAt": "2026-12-15T13:21:36.966Z",
+    "createdAt": "2026-12-15T10:12:09.446Z"
+  }
 ]
