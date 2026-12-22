@@ -6,6 +6,7 @@ import { signToken, TOKEN_TTL_SECONDS } from '../utils/token.js';
 import { createLoginLimiter } from '../utils/login-limiter.js';
 import { AUTH_COOKIE, requireAuth } from '../middlewares/auth.middleware.js';
 import { env } from '../config/env.js';
+import { withLock } from '../utils/json-lock.js';
 
 const router = Router();
 const loginLimiter = createLoginLimiter();
@@ -29,23 +30,33 @@ router.post('/register', async (req, res) => {
     if (Object.keys(fields).length) return res.status(400).json({ error: 'Données invalides.', fields });
 
     const name = username.trim();
-    const users = await readUsers();
+    const passwordHash = await hashPassword(password);
 
-    const taken = users.some((u) => u.username.toLowerCase() === name.toLowerCase());
-    if (taken) return res.status(409).json({ error: 'Ce pseudo est déjà pris.' });
+    // lecture + écriture dans le verrou commun : une ouverture de paquet ou une enchère en même
+    // temps ne peut pas effacer le nouveau compte (ni l'inverse)
+    const user = await withLock(async () => {
+        const users = await readUsers();
 
-    const now = new Date().toISOString();
-    const user = {
-        id: crypto.randomUUID(),
-        username: name,
-        passwordHash: await hashPassword(password),
-        credits: 0,
-        packs: 10,
-        lastPackAt: now,
-        createdAt: now,
-    };
-    users.push(user);
-    await saveUsers(users);
+        const taken = users.some((u) => u.username.toLowerCase() === name.toLowerCase());
+        if (taken) return null;
+
+        const now = new Date().toISOString();
+        const created = {
+            id: crypto.randomUUID(),
+            username: name,
+            passwordHash,
+            credits: 0,
+            packs: 10,
+            lastPackAt: now,
+            createdAt: now,
+            showcase: [],
+        };
+        users.push(created);
+        await saveUsers(users);
+        return created;
+    });
+
+    if (!user) return res.status(409).json({ error: 'Ce pseudo est déjà pris.' });
 
     res.status(201).json({ id: user.id, username: user.username });
 });

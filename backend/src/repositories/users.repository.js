@@ -1,14 +1,14 @@
-import fs from 'node:fs/promises';
-import { stageJson } from '../utils/json-store.js';
+import { stageJson, writeJsonAtomic } from '../utils/json-store.js';
+import { readJsonArray } from '../utils/json-file.js';
 
 const FILE = new URL('../../data/users.json', import.meta.url);
 
-export async function readUsers() {
-    return JSON.parse(await fs.readFile(FILE, 'utf8'));
+export function readUsers() {
+    return readJsonArray(FILE);
 }
 
 export async function saveUsers(users) {
-    await fs.writeFile(FILE, JSON.stringify(users, null, 2));
+    await writeJsonAtomic(FILE, users);
 }
 
 // prépare l'écriture sans remplacer le fichier (voir utils/json-store.js)

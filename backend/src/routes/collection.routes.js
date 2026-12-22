@@ -13,6 +13,7 @@ import {
     getMyCardDetails,
     getMyCollection
 } from '../controllers/collection.controller.js';
+import { getCardInstance } from '../controllers/profile.controller.js';
 
 const router = Router();
 
@@ -20,5 +21,7 @@ const router = Router();
 router.get('/me', requireAuth, getMyCollection);
 router.post('/me/cards', requireAuth, addCardToMyCollection);
 router.get('/me/cards/:id', requireAuth, getMyCardDetails);
+// Détail public d'un exemplaire (vitrines, collections des autres joueurs)
+router.get('/cards/:id', requireAuth, getCardInstance);
 
 export default router;
