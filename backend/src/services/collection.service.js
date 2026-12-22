@@ -9,6 +9,7 @@ modification date   :   01.12.2026
 import crypto from 'node:crypto';
 import * as cardsService from './cards.service.js';
 import * as collectionsRepository from '../repositories/collections.repository.js';
+import * as profileService from './profile.service.js';
 
 const CARD_TYPES = new Set(['artist', 'album', 'track']);
 
@@ -21,7 +22,8 @@ function collectionError(message, statusCode, code) {
 
 /** Récupère les instances de cartes du joueur connecté. */
 export async function getPlayerCollection(playerId) {
-    const cards = await collectionsRepository.getByPlayerId(playerId);
+    // genre complété depuis le cache des cartes, cartes en vitrine repérées
+    const { cards } = await profileService.getPlayerCollection(playerId);
 
     return {
         playerId,

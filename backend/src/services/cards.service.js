@@ -86,6 +86,8 @@ export function formatCard(item, type, context = {}) {
             context.releaseDate ??
             null,
         deezerUrl: item.link ?? null,
+        // genre seulement s'il est connu, pour ne pas effacer celui du cache (V2-05)
+        ...(item.genres?.data?.length ? { genre: item.genres.data[0].name } : {}),
         popularity,
         rarity: getRarity(type, popularity)
     };
@@ -116,6 +118,24 @@ export async function searchCards(type, query, limit) {
 
 
 /**
+ * Genre musical d'une ressource Deezer (V2-05) : celui de l'album pour un album ou un titre.
+ * Deezer ne donne pas de genre aux artistes : null. Jamais d'erreur, au pire null.
+ */
+async function resolveGenre(type, item) {
+    if (type === 'album') {
+        return item.genres?.data?.[0]?.name ?? null;
+    }
+
+    if (type === 'track' && item.album?.id) {
+        const album = await deezerService.getById('album', item.album.id).catch(() => null);
+        return album?.genres?.data?.[0]?.name ?? null;
+    }
+
+    return null;
+}
+
+
+/**
  * Récupère une carte précise avec son identifiant Deezer.
  */
 export async function getCardById(type, id) {
@@ -127,7 +147,8 @@ export async function getCardById(type, id) {
     const cacheDuration = 24 * 60 * 60 * 1000;
 
     // une carte sans popularité vient d'une recherche, faut aller chercher le détail
-    if (cachedCard && cachedCard.popularity != null) {
+    // une carte sans genre (même null) date d'avant le filtre par genre : on la complète
+    if (cachedCard && cachedCard.popularity != null && cachedCard.genre !== undefined) {
 
         // Calcul du temps écoulé depuis la dernière actualisation
         const lastUpdate = new Date(cachedCard.updatedAt).getTime();
@@ -148,6 +169,7 @@ export async function getCardById(type, id) {
 
     // Conversion des données Deezer au format de notre application
     const card = formatCard(item, type);
+    card.genre = await resolveGenre(type, item);
 
     // Enregistrement ou actualisation de la carte
     return cardsRepository.save(card);

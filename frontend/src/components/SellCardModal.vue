@@ -4,6 +4,10 @@ import MusicCard from './MusicCard.vue';
 import { createAuction, fetchSellableCards } from '../services/auctions.service.js';
 
 const emit = defineEmits(['close', 'created']);
+// exemplaire déjà choisi (ouvert depuis la page de détail d'une carte)
+const props = defineProps({
+  initialInstanceId: { type: String, default: '' },
+});
 
 const DURATIONS = [
   { hours: 1, label: '1 h' },
@@ -25,7 +29,15 @@ const sending = ref(false);
 onMounted(async () => {
   try {
     const res = await fetchSellableCards();
-    if (res.ok) groups.value = res.data;
+    if (res.ok) {
+      groups.value = res.data;
+      const group = res.data.find((g) => g.instanceIds.includes(props.initialInstanceId));
+      if (group) {
+        // l'exemplaire choisi passe en premier : c'est lui qui sera mis en vente
+        group.instanceIds = [props.initialInstanceId, ...group.instanceIds.filter((id) => id !== props.initialInstanceId)];
+        selected.value = group;
+      }
+    }
     else error.value = res.data?.error || 'Impossible de charger ta collection.';
   } catch {
     error.value = 'Serveur injoignable. Réessaie dans un instant.';

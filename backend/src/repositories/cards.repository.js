@@ -7,7 +7,8 @@ modification date   :   24.11.2026
 -----------------------------------------------------------------------------------------------------------------------
 */
 
-import fs from 'node:fs/promises';
+import { writeJsonAtomic } from '../utils/json-store.js';
+import { readJsonArray } from '../utils/json-file.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,19 +24,8 @@ let writeQueue = Promise.resolve();
 /**
  * Lit les cartes enregistrées dans le fichier JSON.
  */
-export async function getAll() {
-    try {
-        const data = await fs.readFile(cardsFilePath, 'utf-8');
-        return JSON.parse(data);
-
-    } catch (error) {
-        if (error.code === 'ENOENT') {
-            await fs.writeFile(cardsFilePath, '[]', 'utf-8');
-            return [];
-        }
-
-        throw error;
-    }
+export function getAll() {
+    return readJsonArray(cardsFilePath);
 }
 
 
@@ -77,11 +67,7 @@ export async function save(card) {
         }
 
         // Écriture des données dans le fichier JSON
-        await fs.writeFile(
-            cardsFilePath,
-            JSON.stringify(cards, null, 4),
-            'utf-8'
-        );
+        await writeJsonAtomic(cardsFilePath, cards);
 
         return cards.find(
             existing =>

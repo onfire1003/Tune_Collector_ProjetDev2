@@ -6,34 +6,18 @@ creation date       :   01.12.2026
 modification date   :   01.12.2026
 -----------------------------------------------------------------------------------------------------------------------
 */
-import fs from 'node:fs/promises';
-import { stageJson } from '../utils/json-store.js';
+import { stageJson, writeJsonAtomic } from '../utils/json-store.js';
 import { withLock } from '../utils/json-lock.js';
+import { readJsonArray } from '../utils/json-file.js';
 
 const FILE = new URL('../../data/collections.json', import.meta.url);
 
-async function readCollections() {
-    try {
-        const raw = await fs.readFile(FILE, 'utf8');
-        const collections = JSON.parse(raw);
-
-        if (!Array.isArray(collections)) {
-            throw new Error('Le fichier collections.json doit contenir un tableau.');
-        }
-
-        return collections;
-    } catch (error) {
-        if (error.code === 'ENOENT') {
-            await fs.writeFile(FILE, '[]', 'utf8');
-            return [];
-        }
-
-        throw error;
-    }
+function readCollections() {
+    return readJsonArray(FILE);
 }
 
 async function saveCollections(collections) {
-    await fs.writeFile(FILE, JSON.stringify(collections, null, 2), 'utf8');
+    await writeJsonAtomic(FILE, collections);
 }
 
 // prépare l'écriture sans remplacer le fichier (voir utils/json-store.js)

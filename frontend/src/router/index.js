@@ -10,6 +10,11 @@ import ExchangesView from '../views/ExchangesView.vue';
 import CardDetailView from '../views/CardDetailView.vue';
 import MarketView from '../views/MarketView.vue';
 import AuctionsView from '../views/AuctionsView.vue';
+import PlayersView from '../views/PlayersView.vue';
+import PlayerProfileView from '../views/PlayerProfileView.vue';
+import LeaderboardView from '../views/LeaderboardView.vue';
+import HistoryView from '../views/HistoryView.vue';
+import NotFoundView from '../views/NotFoundView.vue';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -23,6 +28,13 @@ const router = createRouter({
     { path: '/collection', name: 'collection', component: CollectionView, meta: { requiresAuth: true } },
     { path: '/echanges', name: 'exchanges', component: ExchangesView, meta: { requiresAuth: true } },
     { path: '/collection/:id', name: 'card-detail', component: CardDetailView, meta: { requiresAuth: true } },
+    // même page pour une carte d'un autre joueur (vitrines, collections publiques)
+    { path: '/carte/:id', name: 'card', component: CardDetailView, meta: { requiresAuth: true } },
+    { path: '/joueurs', name: 'players', component: PlayersView, meta: { requiresAuth: true } },
+    { path: '/joueurs/:id', name: 'player', component: PlayerProfileView, meta: { requiresAuth: true } },
+    { path: '/classement', name: 'leaderboard', component: LeaderboardView, meta: { requiresAuth: true } },
+    { path: '/historique', name: 'history', component: HistoryView, meta: { requiresAuth: true } },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
   ],
 });
 

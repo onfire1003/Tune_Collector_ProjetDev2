@@ -21,7 +21,7 @@ export async function getMyPacks(req, res, next) {
 /** Ouvre un paquet pour le joueur connecté. */
 export async function openMyPack(req, res, next) {
     try {
-        res.status(201).json(await packsService.openPack(req.user.id));
+        res.status(201).json(await packsService.openPack(req.user.id, req.body?.category ?? 'mixed'));
     } catch (error) {
         next(error);
     }

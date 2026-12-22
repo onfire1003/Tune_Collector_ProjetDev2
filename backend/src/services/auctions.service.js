@@ -3,7 +3,8 @@ import { withLock } from '../utils/json-lock.js';
 import * as auctionsRepository from '../repositories/auctions.repository.js';
 import * as collectionsRepository from '../repositories/collections.repository.js';
 import * as transactionsRepository from '../repositories/transactions.repository.js';
-import { readUsers, saveUsers } from '../repositories/users.repository.js';
+import { readUsers, stageUsers } from '../repositories/users.repository.js';
+import { commitTogether } from '../utils/json-store.js';
 
 // durées possibles d'une enchère, en heures
 export const DURATIONS_HOURS = [1, 12, 24, 72];
@@ -62,8 +63,11 @@ export function createAuction(sellerId, cardInstanceId, startPrice, durationHour
         const auctions = await auctionsRepository.getAll();
         auctions.push(auction);
 
-        await collectionsRepository.saveAll(collections);
-        await auctionsRepository.saveAll(auctions);
+        // les deux fichiers sont remplacés ensemble (voir utils/json-store.js)
+        await commitTogether([
+            collectionsRepository.stageAll(collections),
+            auctionsRepository.stageAll(auctions)
+        ]);
 
         return auction;
     });
@@ -170,8 +174,7 @@ export function placeBid(playerId, auctionId, amount) {
         auction.highestBidderId = playerId;
         auction.bids.push({ playerId, amount, createdAt: new Date().toISOString() });
 
-        await saveUsers(users);
-        await auctionsRepository.saveAll(auctions);
+        await commitTogether([stageUsers(users), auctionsRepository.stageAll(auctions)]);
 
         return { auction: withDetails(auction, await getUsernames()), credits: bidder.credits };
     });
@@ -228,10 +231,12 @@ export function closeEndedAuctions() {
             auction.closedAt = closedAt;
         }
 
-        await collectionsRepository.saveAll(collections);
-        await saveUsers(users);
-        await transactionsRepository.saveAll(transactions);
-        await auctionsRepository.saveAll(auctions);
+        await commitTogether([
+            collectionsRepository.stageAll(collections),
+            stageUsers(users),
+            transactionsRepository.stageAll(transactions),
+            auctionsRepository.stageAll(auctions)
+        ]);
 
         return toClose;
     });

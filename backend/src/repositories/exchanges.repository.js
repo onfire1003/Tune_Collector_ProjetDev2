@@ -1,31 +1,15 @@
-import fs from 'node:fs/promises';
-import { stageJson } from '../utils/json-store.js';
+import { stageJson, writeJsonAtomic } from '../utils/json-store.js';
 import { withLock } from '../utils/json-lock.js';
+import { readJsonArray } from '../utils/json-file.js';
 
 const FILE = new URL('../../data/exchanges.json', import.meta.url);
 
-async function readExchanges() {
-    try {
-        const raw = await fs.readFile(FILE, 'utf8');
-        const exchanges = JSON.parse(raw);
-
-        if (!Array.isArray(exchanges)) {
-            throw new Error('Le fichier exchanges.json doit contenir un tableau.');
-        }
-
-        return exchanges;
-    } catch (error) {
-        if (error.code === 'ENOENT') {
-            await fs.writeFile(FILE, '[]', 'utf8');
-            return [];
-        }
-
-        throw error;
-    }
+function readExchanges() {
+    return readJsonArray(FILE);
 }
 
 async function saveExchanges(exchanges) {
-    await fs.writeFile(FILE, JSON.stringify(exchanges, null, 2), 'utf8');
+    await writeJsonAtomic(FILE, exchanges);
 }
 
 // prépare l'écriture sans remplacer le fichier (voir utils/json-store.js)
