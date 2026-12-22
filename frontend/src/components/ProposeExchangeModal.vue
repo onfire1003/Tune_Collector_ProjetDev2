@@ -5,6 +5,10 @@ import { fetchMyCollection } from '../services/collection.service.js';
 import { createExchange, fetchPlayerCollection, fetchPlayers } from '../services/exchanges.service.js';
 
 const emit = defineEmits(['close', 'created', 'unauthorized']);
+// joueur déjà choisi quand la fenêtre est ouverte depuis son profil
+const props = defineProps({
+  initialReceiverId: { type: String, default: '' },
+});
 
 const MAX_PER_SIDE = 6;
 const MAX_MESSAGE = 200;
@@ -53,7 +57,8 @@ onMounted(async () => {
 
     myCards.value = mine.data.cards;
     players.value = others.data;
-    receiverId.value = others.data[0]?.id ?? '';
+    const preselected = others.data.find((p) => p.id === props.initialReceiverId);
+    receiverId.value = preselected?.id ?? others.data[0]?.id ?? '';
   } catch {
     error.value = 'Serveur injoignable, réessaie dans un instant.';
   } finally {

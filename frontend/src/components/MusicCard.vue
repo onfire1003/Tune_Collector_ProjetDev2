@@ -61,6 +61,7 @@ const details = computed(() => {
     :aria-label="`Carte ${TYPE_LABELS[type]} ${RARITY_LABELS[rarity]} : ${card.title}`"
   >
     <span v-if="rarity === 'platine' || rarity === 'diamant'" class="shine" aria-hidden="true"></span>
+    <span v-if="card.event" class="event-ribbon" :title="card.event.name">★ Édition {{ card.event.name }}</span>
 
     <header class="badges">
       <span class="type-badge">
@@ -133,6 +134,26 @@ const details = computed(() => {
 </template>
 
 <style scoped>
+/* carte d'événement (V2-04) : bandeau doré en bas */
+.event-ribbon {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: .7em;
+  max-width: 90%;
+  transform: translateX(-50%);
+  padding: .25em .8em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd27a, #ffb347);
+  color: #2a1c00;
+  font-size: .8em;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .35);
+}
+
 /* tout est en em, comme ça on change --card-width et toute la carte suit */
 .card {
   --w: var(--card-width, 240px);

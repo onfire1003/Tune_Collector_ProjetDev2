@@ -1,11 +1,17 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import MusicCard from '../components/MusicCard.vue';
 import FilterSelect from '../components/FilterSelect.vue';
 import { fetchMyCollection } from '../services/collection.service.js';
 
 const router = useRouter();
+const route = useRoute();
+
+// message après une vente rapide (la page de détail renvoie ici)
+const soldMessage = route.query.vendu
+    ? `« ${route.query.vendu} » vendue pour ${route.query.credits} crédits.`
+    : '';
 
 // Instances de cartes du joueur connecté : { id, playerId, card, acquiredAt }
 const items = ref([]);
@@ -61,6 +67,7 @@ const activeTypes = ref([]); // vide = tous les types
 const rarityFilter = ref('all');
 const yearFilter = ref('all');
 const artistFilter = ref('all');
+const genreFilter = ref('all');
 const duplicatesFilter = ref('show');
 const sortBy = ref('recent');
 
@@ -71,6 +78,9 @@ const normalize = (text) =>
 // une carte sans rareté (ancienne donnée) est commune, comme dans MusicCard
 const rarityOf = (card) => (card.rarity in RARITY_LABELS ? card.rarity : 'commun');
 const yearOf = (card) => card.releaseDate?.slice(0, 4) || null;
+// pas de genre (artistes, anciennes cartes) : « Inconnu », sans erreur
+const NO_GENRE = '__none__';
+const genreOf = (card) => card.genre || NO_GENRE;
 const cardKey = (item) => `${item.card.type}:${item.card.deezerId}`;
 
 // combien d'exemplaires de chaque carte, et quelle instance est la plus récente (items est trié du plus récent au plus ancien)
@@ -103,6 +113,13 @@ const artistOptions = computed(() => {
   const names = [...new Set(items.value.map((item) => item.card.artist).filter(Boolean))]
       .sort(collator.compare);
   return [{ value: 'all', label: 'Tous' }, ...names.map((name) => ({ value: name, label: name }))];
+});
+
+const genreOptions = computed(() => {
+  const genres = [...new Set(items.value.map((item) => item.card.genre).filter(Boolean))].sort(collator.compare);
+  const options = [{ value: 'all', label: 'Tous' }, ...genres.map((genre) => ({ value: genre, label: genre }))];
+  if (items.value.some((item) => !item.card.genre)) options.push({ value: NO_GENRE, label: 'Inconnu' });
+  return options;
 });
 
 const duplicateOptions = [
@@ -143,6 +160,7 @@ const filteredItems = computed(() => {
         if (rarityFilter.value !== 'all' && rarityOf(card) !== rarityFilter.value) return false;
         if (yearFilter.value !== 'all' && yearOf(card) !== yearFilter.value) return false;
         if (artistFilter.value !== 'all' && card.artist !== artistFilter.value) return false;
+        if (genreFilter.value !== 'all' && genreOf(card) !== genreFilter.value) return false;
 
         if (duplicatesFilter.value === 'hide' && newestIdByKey.value.get(cardKey(item)) !== item.id) return false;
         if (duplicatesFilter.value === 'only' && copiesByKey.value.get(cardKey(item)) < 2) return false;
@@ -171,6 +189,7 @@ const hasActiveFilters = computed(
         || rarityFilter.value !== 'all'
         || yearFilter.value !== 'all'
         || artistFilter.value !== 'all'
+        || genreFilter.value !== 'all'
         || duplicatesFilter.value !== 'show',
 );
 
@@ -180,6 +199,7 @@ function resetFilters() {
   rarityFilter.value = 'all';
   yearFilter.value = 'all';
   artistFilter.value = 'all';
+  genreFilter.value = 'all';
   duplicatesFilter.value = 'show';
 }
 
@@ -198,6 +218,8 @@ const countLabel = computed(() =>
         <h1>Ma collection</h1>
         <p>{{ summary }}</p>
       </header>
+
+      <p v-if="soldMessage" class="sold" role="status">{{ soldMessage }}</p>
 
       <div class="search-area">
         <label for="collection-search">Recherche</label>
@@ -230,6 +252,7 @@ const countLabel = computed(() =>
         <FilterSelect v-model="rarityFilter" label="Rareté" :options="rarityOptions" />
         <FilterSelect v-model="yearFilter" label="Année" :options="yearOptions" />
         <FilterSelect v-model="artistFilter" label="Artiste" :options="artistOptions" />
+        <FilterSelect v-model="genreFilter" label="Genre" :options="genreOptions" />
         <FilterSelect v-model="duplicatesFilter" label="Doublons" :options="duplicateOptions" />
         <FilterSelect v-model="sortBy" label="Trier" :options="sortOptions" />
         <button v-if="hasActiveFilters" type="button" class="reset-filters" @click="resetFilters">
@@ -261,6 +284,8 @@ const countLabel = computed(() =>
             @keydown.enter="openCard(item)"
         >
           <MusicCard :card="item.card" />
+          <span v-if="item.locked" class="tag">Aux enchères</span>
+          <span v-else-if="item.inShowcase" class="tag tag--showcase">★ En vitrine</span>
         </div>
       </div>
     </div>
@@ -268,6 +293,31 @@ const countLabel = computed(() =>
 </template>
 
 <style scoped>
+.sold {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--rarity-or);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--rarity-or);
+  font-size: .85rem;
+}
+.tag {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #2b3850;
+  color: var(--muted);
+  font-size: .66rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tag--showcase { background: var(--accent); color: #12203b; }
+
 .collection {
   width: 100%;
   min-height: 100%;
@@ -327,6 +377,7 @@ button {
   align-items: start;
 }
 .card-link {
+  position: relative;
   border-radius: 20px;
   cursor: pointer;
   transition: transform .18s ease;

@@ -148,3 +148,59 @@ Réponse `201` :
 ```
 
 Erreurs : `400` montant invalide ou trop bas, `403` sa propre enchère, `404` enchère introuvable, `409` enchère terminée, déjà meilleure offre ou crédits insuffisants.
+
+# Paquets : catégorie
+
+`POST /api/packs/me/open` accepte maintenant `{ "category": "mixed" | "track" | "album" | "artist" }` (défaut `mixed`).
+Toutes les cartes du paquet sont du type choisi, et la catégorie est enregistrée dans `packs.json`.
+Les artistes tirés mélangent rap US et rap FR. Si Deezer ne répond pas : `503 DEEZER_UNAVAILABLE`, et rien n'est payé.
+
+# Profil et vitrine
+
+- `GET /api/profile/me` : `{ id, username, createdAt, credits, stats, showcase, maxShowcase }`.
+- `PUT /api/profile/me/showcase` `{ "cardIds": ["id-exemplaire", ...] }` : remplace la vitrine (6 cartes max, uniquement des exemplaires possédés).
+  Une carte vendue ou échangée quitte la vitrine automatiquement.
+
+`stats` = `{ total, unique, byType: { track, album, artist }, byRarity: { commun, ... }, score }`, calculé depuis la collection.
+
+# Joueurs et classement
+
+Visibilité : un joueur connecté voit le pseudo, la date d'inscription, les statistiques, la vitrine et la collection des autres.
+Jamais les crédits, ni le mot de passe, ni les paquets restants.
+
+- `GET /api/players` : tous les joueurs `{ id, username, totalCards, uniqueCards, score, isMe }`.
+- `GET /api/players/leaderboard` : `{ criteria, updatedAt, players: [{ rank, ... }] }`.
+  Score = somme des points de rareté (commun 1, rare 3, or 10, platine 25, diamant 100) ; égalité départagée par le nombre
+  de cartes différentes, puis rang partagé.
+- `GET /api/players/:id` : profil public.
+- `GET /api/players/:id/collection` : `{ player, total, cards }`, chaque carte avec `inShowcase`.
+- `GET /api/collections/cards/:id` : détail public d'un exemplaire, avec `owner`, `inShowcase`, `serialNumber`, `circulation`, `extras`.
+
+# Vente rapide
+
+- `GET /api/market/quote/:instanceId` : `{ value, sellable, card, values }`, à afficher avant confirmation.
+- `POST /api/market/sell` `{ "cardInstanceId": "...", "expectedValue": 25 }` : `201 { transaction, credits }`.
+
+Valeurs : commun 10, rare 25, or 60, platine 150, diamant 400. La carte, les crédits, l'historique et les échanges en attente
+concernés sont écrits ensemble. Revendre la même carte renvoie `404` : les crédits ne sont jamais ajoutés deux fois.
+`409 CARD_LOCKED` si la carte est aux enchères, `409 VALUE_CHANGED` si la valeur a changé depuis l'affichage.
+
+# Historique
+
+`GET /api/history/me` (lecture seule) : `{ total, creditsIn, creditsOut, entries }`. Chaque entrée :
+`{ type: "sale" | "auction" | "exchange", label, createdAt, otherPlayer?, given: [carte], received: [carte], credits }`.
+
+# Événements spéciaux
+
+Définis dans `backend/src/config/events.config.js` (période, artistes, cartes par paquet, prix, limites).
+
+- `GET /api/events` : événements en cours et à venir, avec `status`, `rules`, `remainingToday`, `nextPrice`.
+- `POST /api/events/:id/open` : `201 { cards, credits, event }`. Les cartes portent `card.event = { id, name }`.
+  Erreurs : `409 EVENT_NOT_ACTIVE`, `409 EVENT_LIMIT_REACHED`, `409 INSUFFICIENT_CREDITS`.
+
+# Erreurs et sauvegarde
+
+- Un fichier de `backend/data` illisible (JSON invalide ou pas un tableau) renvoie `500 DATA_CORRUPTED` avec un message clair ;
+  le fichier n'est jamais écrasé.
+- Toutes les écritures passent par un fichier temporaire puis un renommage : un fichier n'est jamais à moitié écrit.
+- Corps de requête JSON invalide : `400 INVALID_JSON`.

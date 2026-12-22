@@ -23,7 +23,8 @@ async function onLogout() {
       <RouterLink to="/collection" exact-active-class="active">Ma collection</RouterLink>
       <RouterLink to="/marche" active-class="active">Marché</RouterLink>
       <RouterLink to="/echanges" exact-active-class="active">Échanges</RouterLink>
-      <a href="#">Joueurs</a>
+      <RouterLink to="/joueurs" active-class="active">Joueurs</RouterLink>
+      <RouterLink to="/classement" exact-active-class="active">Classement</RouterLink>
     </nav>
     <div class="actions">
       <template v-if="user">

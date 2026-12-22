@@ -1,20 +1,34 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import MusicCard from '../components/MusicCard.vue';
-import { fetchMyCard } from '../services/collection.service.js';
+import SellCardModal from '../components/SellCardModal.vue';
+import { fetchCard } from '../services/collection.service.js';
+import { fetchQuote, quickSell } from '../services/market.service.js';
+import { fetchProfile, updateShowcase } from '../services/profile.service.js';
+import { useAuth } from '../composables/useAuth.js';
+import { refreshCredits } from '../composables/useCredits.js';
 
 const route = useRoute();
 const router = useRouter();
+const { user } = useAuth();
 
-// { id, card, acquiredAt, serialNumber, circulation, extras }
+// { id, card, acquiredAt, serialNumber, circulation, extras, owner, inShowcase, locked }
 const item = ref(null);
 const loading = ref(true);
 const error = ref('');
 
-onMounted(async () => {
+const quote = ref(null); // valeur de vente rapide affichée avant confirmation
+
+const isMine = computed(() => Boolean(item.value && user.value && item.value.owner?.id === user.value.id));
+
+async function load() {
+  loading.value = true;
+  error.value = '';
+  item.value = null;
+  quote.value = null;
   try {
-    const res = await fetchMyCard(route.params.id);
+    const res = await fetchCard(route.params.id);
 
     // session expirée entre-temps : retour à la connexion
     if (res.status === 401) {
@@ -22,7 +36,7 @@ onMounted(async () => {
       return;
     }
     if (res.status === 404) {
-      error.value = 'Cette carte est introuvable dans ta collection.';
+      error.value = 'Cette carte est introuvable : elle a peut-être été vendue.';
       return;
     }
     if (!res.ok) {
@@ -36,7 +50,79 @@ onMounted(async () => {
   } finally {
     loading.value = false;
   }
-});
+}
+
+watch(() => route.params.id, (id) => { if (id) load(); }, { immediate: true });
+
+// ---- actions sur ma carte ----
+const actionError = ref('');
+const actionMessage = ref('');
+const busy = ref(false);
+
+// Vente rapide (MVP-25) : la valeur est affichée avant la confirmation (quote, déclaré plus haut)
+
+async function askQuote() {
+  actionError.value = '';
+  actionMessage.value = '';
+  busy.value = true;
+  try {
+    const res = await fetchQuote(item.value.id);
+    if (res.ok) quote.value = res.data;
+    else actionError.value = res.data?.error ?? 'Impossible d\'estimer cette carte.';
+  } catch {
+    actionError.value = 'Serveur injoignable, réessaie dans un instant.';
+  } finally {
+    busy.value = false;
+  }
+}
+
+async function confirmSale() {
+  busy.value = true;
+  actionError.value = '';
+  try {
+    const res = await quickSell(item.value.id, quote.value.value);
+    if (res.ok) {
+      await refreshCredits();
+      router.replace({ name: 'collection', query: { vendu: res.data.transaction.card.title, credits: res.data.transaction.price } });
+      return;
+    }
+    actionError.value = res.data?.error ?? 'La vente a échoué.';
+    if (res.data?.code === 'VALUE_CHANGED') await askQuote();
+    else quote.value = null;
+  } catch {
+    actionError.value = 'Serveur injoignable : la carte n\'a pas été vendue.';
+  } finally {
+    busy.value = false;
+  }
+}
+
+// Vitrine (MVP-18)
+async function toggleShowcase() {
+  busy.value = true;
+  actionError.value = '';
+  actionMessage.value = '';
+  try {
+    const profile = await fetchProfile();
+    if (!profile.ok) throw new Error();
+    const ids = profile.data.showcase.map((entry) => entry.id);
+    const next = item.value.inShowcase ? ids.filter((id) => id !== item.value.id) : [...ids, item.value.id];
+    const res = await updateShowcase(next);
+    if (res.ok) {
+      item.value = { ...item.value, inShowcase: !item.value.inShowcase };
+      actionMessage.value = item.value.inShowcase ? 'Carte ajoutée à ta vitrine.' : 'Carte retirée de ta vitrine.';
+    } else {
+      actionError.value = res.data?.error ?? 'Impossible de modifier la vitrine.';
+    }
+  } catch {
+    actionError.value = 'Impossible de modifier la vitrine pour le moment.';
+  } finally {
+    busy.value = false;
+  }
+}
+
+// Enchères (MVP-26) : la fenêtre du marché, avec cette carte déjà choisie
+const auctionOpen = ref(false);
+const onAuctionCreated = (auction) => router.push({ name: 'auction', params: { id: auction.id } });
 
 const TYPE_LABELS = { track: 'Titre', album: 'Album', artist: 'Artiste' };
 const RARITY_LABELS = { commun: 'Commun', rare: 'Rare', or: 'Or', platine: 'Platine', diamant: 'Diamant' };
@@ -108,7 +194,7 @@ const facts = computed(() => {
     return [
       { label: 'Date de sortie', value: release },
       { label: 'Type', value: RECORD_TYPE_LABELS[c.recordType] },
-      { label: 'Genre', value: extras.genre },
+      { label: 'Genre', value: extras.genre ?? c.genre },
       { label: 'Durée', value: formatDuration(extras.duration) },
       { label: 'Label', value: extras.label },
       { label: 'Titres', value: extras.trackCount },
@@ -120,7 +206,7 @@ const facts = computed(() => {
   return [
     { label: 'Date de sortie', value: release },
     { label: 'Album', value: c.album },
-    { label: 'Genre', value: extras.genre },
+    { label: 'Genre', value: extras.genre ?? c.genre },
     { label: 'Durée', value: formatDuration(extras.duration) },
     { label: 'Label', value: extras.label },
     { label: 'Popularité', value: popularity },
@@ -147,7 +233,10 @@ const listenLinks = computed(() => {
 <template>
   <section class="detail">
     <div class="detail__inner">
-      <RouterLink :to="{ name: 'collection' }" class="back">← Retour à ma collection</RouterLink>
+      <RouterLink v-if="!item || isMine" :to="{ name: 'collection' }" class="back">← Retour à ma collection</RouterLink>
+      <RouterLink v-else :to="{ name: 'player', params: { id: item.owner.id } }" class="back">
+        ← Retour au profil de {{ item.owner.username }}
+      </RouterLink>
 
       <p v-if="loading" class="state-message">Chargement de la carte…</p>
       <p v-else-if="error" class="state-message state-message--error" role="alert">{{ error }}</p>
@@ -166,10 +255,16 @@ const listenLinks = computed(() => {
           <div class="chips">
             <span class="chip chip--type" :class="`chip--${type}`">{{ TYPE_LABELS[type] }}</span>
             <span class="chip chip--rarity" :class="`chip--${rarity}`">{{ RARITY_LABELS[rarity] }}</span>
+            <span v-if="card.event" class="chip chip--event">★ {{ card.event.name }}</span>
+            <span v-if="item.inShowcase" class="chip">En vitrine</span>
           </div>
 
           <h1 class="title">{{ card.title }}</h1>
           <p v-if="subtitle" class="subtitle">{{ subtitle }}</p>
+          <p v-if="!isMine" class="owner">
+            Appartient à
+            <RouterLink :to="{ name: 'player', params: { id: item.owner.id } }">{{ item.owner.username }}</RouterLink>
+          </p>
 
           <dl class="facts" :class="{ 'facts--short': facts.length <= 4 }">
             <div v-for="fact in facts" :key="fact.label" class="fact">
@@ -190,13 +285,50 @@ const listenLinks = computed(() => {
             </li>
           </ul>
 
-          <h2>Que veux-tu faire avec cette carte ?</h2>
-          <div class="actions">
-            <!-- pas encore branchées : le marché, les enchères et la vitrine n'ont pas de routes côté serveur -->
-            <button type="button" class="action action--primary" disabled>Vente rapide</button>
-            <button type="button" class="action" disabled>Mettre aux enchères</button>
-            <button type="button" class="action" disabled>Mettre en vitrine</button>
-          </div>
+          <template v-if="isMine">
+            <h2>Que veux-tu faire avec cette carte ?</h2>
+            <p v-if="item.locked" class="hint">Cette carte est aux enchères : elle ne peut pas être vendue ni échangée pour l'instant.</p>
+
+            <div v-if="quote" class="confirm" role="alertdialog" aria-labelledby="sell-confirm">
+              <p id="sell-confirm">
+                Vendre <strong>{{ card.title }}</strong> pour
+                <strong class="price">{{ quote.value }} crédits</strong> ?
+                <span class="hint">La carte quittera ta collection (et ta vitrine). Cette action est définitive.</span>
+              </p>
+              <div class="actions">
+                <button type="button" class="action action--primary" :disabled="busy" @click="confirmSale">
+                  {{ busy ? 'Vente…' : 'Confirmer la vente' }}
+                </button>
+                <button type="button" class="action" :disabled="busy" @click="quote = null">Annuler</button>
+              </div>
+            </div>
+
+            <div v-else class="actions">
+              <button type="button" class="action action--primary" :disabled="busy || item.locked" @click="askQuote">Vente rapide</button>
+              <button type="button" class="action" :disabled="busy || item.locked" @click="auctionOpen = true">Mettre aux enchères</button>
+              <button type="button" class="action" :disabled="busy" @click="toggleShowcase">
+                {{ item.inShowcase ? 'Retirer de la vitrine' : 'Mettre en vitrine' }}
+              </button>
+            </div>
+            <p v-if="actionMessage" class="hint" role="status">{{ actionMessage }}</p>
+            <p v-if="actionError" class="hint hint--error" role="alert">{{ actionError }}</p>
+          </template>
+
+          <template v-else>
+            <h2>Cette carte t'intéresse ?</h2>
+            <div class="actions">
+              <RouterLink :to="{ name: 'player', params: { id: item.owner.id } }" class="action action--primary">
+                Proposer un échange à {{ item.owner.username }}
+              </RouterLink>
+            </div>
+          </template>
+
+          <SellCardModal
+              v-if="auctionOpen"
+              :initial-instance-id="item.id"
+              @close="auctionOpen = false"
+              @created="onAuctionCreated"
+          />
         </div>
       </div>
     </div>
@@ -284,7 +416,15 @@ h2 { margin: 36px 0 14px; font-family: 'Nunito', sans-serif; font-size: 1.1rem; 
 }
 .action--primary { border-color: transparent; background: var(--accent); color: #14203a; font-weight: 700; }
 .action:disabled { opacity: .55; cursor: not-allowed; }
-.hint { margin: 10px 0 0; color: var(--muted); font-size: .7rem; }
+.hint { display: block; margin: 10px 0 0; color: var(--muted); font-size: .7rem; }
+.hint--error { color: #ff7a7a; }
+.owner { margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+.owner a { color: var(--accent); font-weight: 700; }
+.chip--event { color: var(--rarity-or); }
+.confirm { padding: 16px 18px; border: 1px solid var(--rarity-or); border-radius: 14px; background: var(--panel); font-size: .85rem; }
+.confirm p { margin: 0 0 12px; }
+.confirm .price { color: var(--rarity-or); }
+a.action { display: inline-block; }
 
 .state-message { margin: 48px 0; color: var(--muted); text-align: center; font-size: .9rem; }
 .state-message--error { color: #ff7a7a; }
